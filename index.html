@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6f2">
+<title>My Fitness Journey</title>
+<style>
+:root {
+  --bg:#f5f6f2;
+  --card:#ffffff;
+  --ink:#26352f;
+  --muted:#7c8981;
+  --green:#668b72;
+  --light:#e5eee6;
+  --orange:#e9a66d;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header {
+  padding:13px 16px 9px;
+  background:var(--bg);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.header-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+h1 {
+  font-size:21px;
+  margin:0;
+  font-weight:750;
+}
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:3px;
+}
+.tabs {
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:12px 0 5px;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar {display:none}
+.tab {
+  border:0;
+  background:#e9ece7;
+  color:#536158;
+  border-radius:20px;
+  padding:9px 13px;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:650;
+}
+.tab.active {
+  background:var(--green);
+  color:white;
+}
+main {padding:8px 15px 35px}
+.welcome {
+  background:var(--light);
+  border-radius:17px;
+  padding:15px;
+  margin-bottom:14px;
+}
+.welcome h2 {font-size:17px;margin:0 0 5px}
+.welcome p {font-size:12px;color:#5e7064;margin:0}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:12px 0;
+}
+.stat {
+  background:var(--card);
+  border-radius:13px;
+  padding:12px 8px;
+  text-align:center;
+}
+.stat strong {display:block;font-size:20px}
+.stat span {font-size:10px;color:var(--muted)}
+.progress-bg {
+  height:8px;
+  background:#e5e9e3;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:8px;
+}
+.progress-fill {
+  height:100%;
+  background:var(--green);
+  width:0%;
+  transition:.2s;
+}
+.section-title {
+  font-size:17px;
+  margin:18px 0 10px;
+}
+.exercise {
+  background:var(--card);
+  border-radius:15px;
+  padding:13px;
+  margin-bottom:9px;
+  box-shadow:0 2px 8px #26352f08;
+}
+.exercise-top {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:flex-start;
+}
+.exercise h3 {font-size:14px;margin:0 0 5px}
+.exercise p {
+  font-size:12px;
+  line-height:1.5;
+  color:var(--muted);
+  margin:0;
+}
+.exercise-actions {
+  display:flex;
+  gap:7px;
+  align-items:center;
+  margin-top:11px;
+  flex-wrap:wrap;
+}
+button {cursor:pointer;font-family:inherit}
+.small-btn {
+  border:0;
+  border-radius:10px;
+  padding:8px 10px;
+  font-size:11px;
+  font-weight:650;
+  background:#edf1ec;
+  color:var(--ink);
+}
+.small-btn.done {background:#386344;color:white}
+.small-btn.failed {background:#9a5b3e;color:white}
+.fav {
+  border:0;
+  background:transparent;
+  font-size:20px;
+  color:#b8bdb8;
+}
+.fav.on {color:#e5a34c}
+.status {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:7px;
+}
+.panel {
+  background:white;
+  border-radius:15px;
+  padding:14px;
+  margin-top:12px;
+}
+textarea {
+  width:100%;
+  min-height:90px;
+  border:1px solid #e0e5df;
+  border-radius:12px;
+  padding:10px;
+  font:inherit;
+  font-size:13px;
+  resize:vertical;
+}
+.primary {
+  border:0;
+  background:var(--green);
+  color:white;
+  border-radius:11px;
+  padding:10px 15px;
+  font-weight:650;
+  margin-top:8px;
+}
+.hidden {display:none}
+.demo {background:#f2f5f0;border-radius:12px;margin-top:10px;padding:6px;text-align:center}
+.demo.hidden {display:none}
+.figure {width:100%;max-width:260px;height:auto}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <div>
+      <h1>My Fitness Journey</h1>
+      <div class="subtitle">Small steps. Stronger every day.</div>
+    </div>
+    <div style="font-size:23px">🌿</div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main>
+  <section class="welcome">
+    <h2 id="welcomeTitle">Mirë se erdhe! 💚</h2>
+    <p id="welcomeText">Çdo ushtrim është një hap përpara.</p>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><strong id="totalDone">0</strong><span>Të përfunduara</span></div>
+    <div class="stat"><strong id="totalFailed">0</strong><span>Të papërfunduara</span></div>
+    <div class="stat"><strong id="totalFav">0</strong><span>Të preferuara</span></div>
+  </div>
+
+  <div class="progress-bg">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <p id="progressText" style="font-size:11px;color:#7c8981">Progresi i përgjithshëm: 0%</p>
+
+  <h2 class="section-title" id="categoryTitle">Ushtrimet</h2>
+  <div id="exerciseList"></div>
+
+  <section class="panel">
+    <h3 style="font-size:15px;margin:0 0 8px">📝 Shënimet e mia</h3>
+    <textarea id="notes" placeholder="Shëno si u ndjeve, çfarë arritjeje pate ose çfarë dëshiron të përmirësosh..."></textarea>
+    <button class="primary" onclick="saveNotes()">Ruaj shënimet</button>
+    <span id="noteMessage" style="font-size:11px;color:#668b72;margin-left:8px"></span>
+  </section>
+
+  <section class="panel">
+    <h3 style="font-size:15px;margin:0 0 8px">📅 Historia ime</h3>
+    <div id="history" style="font-size:12px;color:#7c8981">Ende nuk ke shënuar ushtrime.</div>
+  </section>
+</main>
+
+<footer>My Fitness Journey · Përparimi yt, ritmi yt 💚</footer>
+
+<script>
+const categories = {
+  daily: {
+    name:"Ushtrime ditore",
+    icon:"🌞",
+    exercises:[
+      "Ecje në vend — Ec lehtë në vend për 2–3 minuta.",
+      "Rrotullime të shpatullave — Rrotulloji ngadalë përpara dhe prapa.",
+      "Lëvizje të qafës — Ktheje kokën butësisht majtas dhe djathtas.",
+      "Ngritje të krahëve — Ngriji krahët ngadalë mbi kokë.",
+      "Shtrirje të krahëve — Shtriji krahët përpara dhe relaksoji.",
+      "Ngritje në majë të gishtave — Mbështetu në një karrige dhe ngrihu.",
+      "Ulje në karrige — Ulu dhe ngrihu ngadalë nga karrigia.",
+      "Marshim i lehtë — Ngriji këmbët njëra pas tjetrës.",
+      "Hapje anësore të këmbëve — Lëvize këmbën anash me kontroll.",
+      "Përkulje të bërrylave — Afroji duart drejt shpatullave.",
+      "Shtrirje të kyçeve — Rrotulloji kyçet e duarve.",
+      "Rrotullime të kyçeve të këmbëve — Lëviz secilën këmbë në rreth.",
+      "Shtrirje e pulpave — Mbështetu në mur dhe shtrije pulpën.",
+      "Shtrirje e pjesës së pasme të kofshës — Bëje butësisht pa dhimbje.",
+      "Frymëmarrje e thellë — Merr frymë ngadalë dhe nxirre me qetësi.",
+      "Ngritje të gjurit ulur — Ngrije njërin gju, pastaj tjetrin.",
+      "Hapje dhe mbyllje të duarve — Shtriji gishtat dhe mbylli.",
+      "Ecje e ngadaltë — Ec në ritëm të rehatshëm.",
+      "Shtrirje e kyçeve të duarve — Shtriji pëllëmbët butësisht.",
+      "Lëvizje të shpatullave — Afroji shpatullat dhe relaksoji.",
+      "Shtrirje e këmbëve ulur — Drejtoje këmbën dhe ule.",
+      "Ngritje të thembrave ulur — Ngriji thembrat nga dyshemeja.",
+      "Shtrirje e gjoksit — Hapi krahët lehtë anash.",
+      "Relaksim i shpinës — Shtrihu rehat dhe merr frymë qetë.",
+      "Frymëmarrje dhe relaksim — Përfundo me disa frymëmarrje të qeta."
+    ]
+  },
+  scoliosis: {
+    name:"Skolioza",
+    icon:"🧘",
+    exercises:[
+      "Frymëmarrje diafragmatike — Merr frymë ngadalë duke relaksuar barkun.",
+      "Pozicioni i relaksimit — Shtrihu në pozicion të rehatshëm.",
+      "Lëvizje të kyçeve të këmbëve — Lëvizi butësisht shputat.",
+      "Ngritje të krahëve shtrirë — Ngriji krahët vetëm aq sa është rehat.",
+      "Rrotullime të shpatullave — Bëji ngadalë pa tension.",
+      "Shtrirje e butë e gjoksit — Hapi krahët në mënyrë të kontrolluar.",
+      "Lëvizje të qafës — Ktheje kokën lehtë në të dy anët.",
+      "Ngritje të gjurit shtrirë — Përkule dhe drejtoje këmbën ngadalë.",
+      "Shtrirje e pulpës — Përdor murin për mbështetje.",
+      "Lëvizje të duarve — Hapi dhe mbylli gishtat.",
+      "Pozicioni mace-lopë — Lëviz shpinën butësisht, vetëm nëse është i përshtatshëm për ty.",
+      "Frymëmarrje në brinjë — Përqendrohu në zgjerimin e kraharorit.",
+      "Shtrirje e butë ulur — Mbaje trupin drejt pa e detyruar.",
+      "Ngritje të thembrave — Mbështetu në karrige dhe ngrihu lehtë.",
+      "Ngritje të gjurit ulur — Alterno këmbët me kontroll.",
+      "Shtrirje e krahëve në mur — Rrëshqiti duart lart vetëm brenda rehatisë.",
+      "Relaksim i shpatullave — Lëri shpatullat të bien natyrshëm.",
+      "Ecje e lehtë — Ec në terren të rrafshët.",
+      "Lëvizje të kyçeve — Rrotullo kyçet pa forcë.",
+      "Shtrirje e lehtë e këmbëve — Pa tërheqje të fortë.",
+      "Frymëmarrje në pozicion shtrirë — Merr frymë ngadalë.",
+      "Lëvizje të buta të krahëve — Alterno ngritjen e krahëve.",
+      "Qëndrim i kontrolluar — Praktiko qëndrimin natyral pa e detyruar trupin.",
+      "Relaksim në shpinë — Qëndro shtrirë dhe relakso muskujt.",
+      "Frymëmarrje për përfundim — Përfundo me frymëmarrje të qetë."
+    ]
+  },
+  hiking: {
+    name:"Hiking",
+    icon:"🥾",
+    exercises:[
+      "Ecje në vend — Ngrohje e lehtë për 3 minuta.",
+      "Ngritje të gjunjëve — Ngriji gjunjët me ritëm të kontrolluar.",
+      "Ngritje të thembrave — Aktivizo muskujt e pulpave.",
+      "Ecje në majë të gishtave — Ec disa hapa me kujdes.",
+      "Ecje në thembra — Ec disa hapa me majat e këmbëve lart.",
+      "Ulje në karrige — Praktiko forcën e këmbëve.",
+      "Ngritje të këmbës anash — Mbështetu dhe ngrije këmbën anash.",
+      "Përkulje të lehta të gjunjëve — Përkulu pak, pa dhimbje.",
+      "Ngjitje në një shkallë të ulët — Përdor mbështetje dhe lartësi të vogël.",
+      "Zbritje e kontrolluar nga shkalla — Zbrit ngadalë me mbështetje.",
+      "Ecje e lehtë 5 minuta — Në sipërfaqe të rrafshët.",
+      "Shtrirje e pulpave — Mbështetu në mur.",
+      "Shtrirje e kofshëve — Bëje me kujdes dhe pa dhimbje.",
+      "Balancim pranë murit — Qëndro në njërën këmbë me mbështetje.",
+      "Ecje me hapa të vegjël — Ruaj ritmin e qëndrueshëm.",
+      "Ngritje të gjurit ulur — Alterno këmbët.",
+      "Lëvizje të kyçeve të këmbëve — Përgatit kyçet për ecje.",
+      "Ecje me ritëm mesatar — Vetëm nëse ndihesh mirë.",
+      "Balancim me këmbë të bashkuara — Pranë një mbështetjeje.",
+      "Shtrirje e shpinës — Lëvizje të buta pa përkulje të detyruar.",
+      "Ecje në terren të rrafshët — Praktiko qëndrueshmërinë.",
+      "Ngrohje e ijeve — Lëviz këmbën para dhe prapa me kontroll.",
+      "Shtrirje pas ecjes — Relakso pulpën dhe kofshët.",
+      "Ecje e shkurtër me çantë të lehtë — Vetëm kur je gati.",
+      "Relaksim pas hiking — Frymëmarrje dhe pushim."
+    ]
+  },
+  skiing: {
+    name:"Skiing",
+    icon:"🎿",
+    exercises:[
+      "Ecje në vend — Ngrohje e përgjithshme.",
+      "Ulje të lehta në karrige — Forco këmbët me kontroll.",
+      "Ngritje të thembrave — Aktivizo pulpën.",
+      "Balancim në njërën këmbë — Qëndro pranë murit.",
+      "Përkulje të lehta të gjunjëve — Mbaji gjunjët në drejtim të shputave.",
+      "Hapje anësore të këmbëve — Lëviz me kontroll.",
+      "Marshim me gjunjë të ngritur — Aktivizo muskujt e këmbëve.",
+      "Shtrirje e pulpave — Mbështetu në mur.",
+      "Lëvizje të kyçeve — Rrotullo shputat.",
+      "Ulje të vogla — Mos u ul shumë poshtë.",
+      "Qëndrim atletik — Gjunjë pak të përkulur, trup i relaksuar.",
+      "Transferim i peshës — Kalo peshën nga një këmbë te tjetra.",
+      "Hapje e këmbëve — Hapi dhe afroji ngadalë.",
+      "Ecje anësore — Bëj hapa të vegjël anash.",
+      "Ngritje të gjurit — Alterno këmbët.",
+      "Balancim me mbështetje — Mbaj pozicionin për pak sekonda.",
+      "Shtrirje e kofshëve — Butësisht, pa dhimbje.",
+      "Lëvizje të ijeve — Rrotullime të vogla.",
+      "Ecje e shpejtë në vend — Vetëm nëse je e përgatitur.",
+      "Ulje dhe ngritje nga karrigia — Me ritëm të ngadaltë.",
+      "Qëndrim me këmbë pak të hapura — Praktiko stabilitetin.",
+      "Transferim peshe përpara-prapa — Pa humbur ekuilibrin.",
+      "Ngrohje e shpatullave — Rrotullime të buta.",
+      "Shtrirje pas ushtrimeve — Relakso muskujt.",
+      "Frymëmarrje dhe relaksim — Përfundo qetë."
+    ]
+  },
+  skating: {
+    name:"Ice Skating",
+    icon:"⛸️",
+    exercises:[
+      "Ecje në vend — Ngrohje e lehtë.",
+      "Qëndrim me gjunjë pak të përkulur — Praktiko pozicionin bazë.",
+      "Balancim pranë murit — Qëndro në këmbë me kontroll.",
+      "Transferim peshe majtas-djathtas — Lëviz ngadalë peshën.",
+      "Hapa anësorë — Bëj hapa të vegjël anash.",
+      "Ecje me hapa të vegjël — Praktiko kontrollin e këmbëve.",
+      "Ngritje të thembrave — Forco pulpën.",
+      "Ngritje të gjunjëve — Alterno këmbët.",
+      "Ulje e lehtë në karrige — Praktiko forcën e këmbëve.",
+      "Balancim në njërën këmbë — Pranë një mbështetjeje.",
+      "Hapje dhe mbyllje të këmbëve — Lëvizje të vogla.",
+      "Ecje me shputa paralele — Kontrollo drejtimin e këmbëve.",
+      "Përkulje të lehta të gjunjëve — Mbaje shpinën natyrale.",
+      "Lëvizje të kyçeve — Rrotullo kyçet e këmbëve.",
+      "Ecje në vijë të drejtë — Në dysheme të sigurt.",
+      "Transferim peshe përpara-prapa — Pa u lëkundur.",
+      "Qëndrim në pozicion patinazhi — Praktiko qëndrimin bazë.",
+      "Hapa të vegjël përpara — Me kontroll dhe ngadalë.",
+      "Hapa të vegjël prapa — Vetëm në dysheme të sigurt.",
+      "Lëvizje të krahëve për ekuilibër — Mbaji krahët të lirë.",
+      "Balancim me këmbë të bashkuara — Pranë murit.",
+      "Shtrirje e pulpave — Pas ngrohjes.",
+      "Shtrirje e kofshëve — Butësisht.",
+      "Praktikë e ngritjes nga dyshemeja — Vetëm në dysheme të butë dhe pa dhimbje.",
+      "Relaksim pas ushtrimeve — Frymëmarrje dhe pushim."
+    ]
+  }
+};
+
+
+/* ===== Figurat e animuara (punojnë pa internet) ===== */
+// Pikat: h=koka n=qafa p=legeni; e/w=bërryli/dora; k/f=gjuri/shputa (1 majtas, 2 djathtas)
+const FRONT={h:[100,32],n:[100,50],p:[100,100],e1:[82,74],w1:[76,98],e2:[118,74],w2:[124,98],k1:[90,130],f1:[86,162],k2:[110,130],f2:[114,162]};
+const SIDE={h:[100,32],n:[100,50],p:[100,100],e1:[98,76],w1:[100,100],e2:[103,76],w2:[106,100],k1:[99,131],f1:[98,162],k2:[103,131],f2:[104,162]};
+const SIT={h:[85,52],n:[85,70],p:[85,118],e1:[92,94],w1:[110,112],e2:[95,94],w2:[114,112],k1:[118,120],f1:[118,162],k2:[122,120],f2:[124,162]};
+const LIE={h:[36,150],n:[54,153],p:[106,154],e1:[76,160],w1:[98,160],e2:[78,158],w2:[100,158],k1:[132,128],f1:[148,160],k2:[136,130],f2:[154,160]};
+const m=(base,o)=>Object.assign({},base,o||{});
+const F=o=>m(FRONT,o), S=o=>m(SIDE,o), T=o=>m(SIT,o), L=o=>m(LIE,o);
+const drop=(base,d,o)=>{const r=m(base);["h","n","p","e1","w1","e2","w2"].forEach(j=>r[j]=[base[j][0],base[j][1]+d]);return m(r,o)};
+const shift=(base,x,y,o)=>{const r={};for(const j in base)r[j]=[base[j][0]+x,base[j][1]+y];return m(r,o)};
+
+const upF={e1:[76,32],w1:[88,8],e2:[124,32],w2:[112,8]};
+const outF={e1:[72,56],w1:[46,58],e2:[128,56],w2:[154,58]};
+const fwdS={e1:[124,56],w1:[148,56],e2:[126,60],w2:[150,60]};
+const wallS={h:[112,34],n:[110,52],p:[96,101],e1:[130,64],w1:[150,54],e2:[132,68],w2:[150,62],k1:[112,128],f1:[112,162],k2:[80,132],f2:[64,162]};
+const squat={h:[104,58],n:[100,75],p:[80,119],e1:[122,84],w1:[146,84],e2:[124,88],w2:[148,88],k1:[112,126],k2:[116,126]};
+const halfSq={h:[106,44],n:[103,62],p:[90,108],e1:[120,80],w1:[140,82],e2:[122,84],w2:[142,86],k1:[110,134],k2:[113,134]};
+const knee1={k1:[132,102],f1:[128,132]}, knee2={k2:[134,102],f2:[130,132]};
+
+// [pozicioni A, pozicioni B, mjeti, kohëzgjatja në sekonda]
+const MOVES={
+ march:[S(knee1),S(knee2),"",1.4],
+ highKnee:[S({k1:[132,96],f1:[130,128]}),S({k2:[134,96],f2:[132,128]}),"",1.6],
+ fastMarch:[S(knee1),S(knee2),"",0.7],
+ walk:[S({k1:[116,128],f1:[128,160],k2:[90,130],f2:[74,160],w1:[82,96],w2:[122,96]}),S({k2:[118,128],f2:[132,160],k1:[88,130],f1:[72,160],w2:[84,96],w1:[120,96]}),"",1.4],
+ smallSteps:[S({k1:[108,130],f1:[112,162]}),S({k2:[112,130],f2:[118,162]}),"",1],
+ backSteps:[S({k1:[92,130],f1:[84,162]}),S({k2:[94,130],f2:[88,162]}),"",1.8],
+ lineWalk:[F({f1:[100,162],k1:[96,130],...outF}),F({f2:[100,162],k2:[104,130],...outF}),"",2],
+ toeWalk:[S({f1:[110,154],k1:[104,128],h:[100,26],n:[100,44],p:[100,94]}),S({f2:[114,154],k2:[108,128],h:[100,26],n:[100,44],p:[100,94]}),"",1.4],
+ heelWalk:[S({f1:[114,157],k1:[106,129]}),S({f2:[118,157],k2:[110,129]}),"",1.4],
+ bagWalk:[S({k1:[116,128],f1:[126,160],k2:[90,130],f2:[78,160]}),S({k2:[118,128],f2:[130,160],k1:[88,130],f1:[76,160]}),"bag",1.8],
+ shoulders:[F(),F({n:[100,46],h:[100,28],e1:[78,66],w1:[74,90],e2:[122,66],w2:[126,90]}),"",2],
+ neck:[F({h:[88,34]}),F({h:[112,34]}),"",4],
+ armsUp:[F(),F(upF),"",4],
+ armsFwd:[S(),S(fwdS),"",3],
+ armsAlt:[F({e1:[76,32],w1:[88,8]}),F({e2:[124,32],w2:[112,8]}),"",3],
+ armsBal:[F(outF),F({e1:[74,68],w1:[52,80],e2:[126,48],w2:[148,36]}),"",3],
+ chest:[F({e1:[88,68],w1:[98,70],e2:[112,68],w2:[102,70]}),F(outF),"",4],
+ elbows:[F(),F({e1:[82,74],w1:[84,52],e2:[118,74],w2:[116,52]}),"",2.4],
+ wrists:[F({e1:[76,72],w1:[56,62],e2:[124,72],w2:[144,62]}),F({e1:[76,72],w1:[58,80],e2:[124,72],w2:[142,80]}),"",1.6],
+ hands:[F({e1:[80,72],w1:[66,58],e2:[120,72],w2:[134,58]}),F({e1:[80,72],w1:[66,58],e2:[120,72],w2:[134,58]}),"hands",2],
+ calfRaise:[S({e1:[116,72],w1:[134,88]}),shift(S({e1:[116,72],w1:[134,88]}),0,-10,{f1:[100,160],f2:[106,160],w1:[134,88]}),"chairFront",2.6],
+ heelsUp:[S(),shift(S(),0,-10,{f1:[100,160],f2:[106,160]}),"",2.4],
+ chairSit:[T(),S({p:[108,100],n:[108,50],h:[108,32],k1:[116,130],f1:[118,162],k2:[120,130],f2:[124,162],e1:[108,76],w1:[112,100],e2:[112,76],w2:[116,100]}),"chair",4],
+ seatKnee:[T(),T({k1:[116,96],f1:[122,134]}),"chair",3],
+ seatLeg:[T(),T({k1:[120,118],f1:[158,120]}),"chair",4],
+ seatHeel:[T(),T({f1:[120,152],f2:[126,152],k1:[118,112],k2:[122,112]}),"chair",2],
+ hamstring:[T({k1:[118,134],f1:[150,160]}),T({h:[108,60],n:[102,76],k1:[118,134],f1:[150,160],w1:[130,134],w2:[132,134]}),"chair",5],
+ seatPosture:[T({h:[96,58],n:[91,74]}),T(),"chair",5],
+ sideLeg:[F({e2:[130,70],w2:[146,86]}),F({e2:[130,70],w2:[146,86],k1:[72,126],f1:[52,150]}),"chairSide",3],
+ sideStep:[F(),F({k2:[126,128],f2:[144,162]}),"",2],
+ openClose:[F({f1:[96,162],f2:[104,162],k1:[97,131],k2:[103,131]}),F({f1:[70,162],f2:[130,162],k1:[84,130],k2:[116,130]}),"",2.4],
+ sideWalk:[shift(F(),-22,0),shift(F({f1:[74,162],f2:[126,162]}),22,0),"",3],
+ weightLR:[shift(F({f1:[74,162],f2:[126,162]}),0,0,{h:[84,36],n:[85,54],p:[86,102],k1:[76,130]}),F({f1:[74,162],f2:[126,162],h:[116,36],n:[115,54],p:[114,102],k2:[124,130]}),"",3],
+ weightFB:[S({h:[114,34],n:[111,52],p:[106,101],f1:[120,162],f2:[80,162],k1:[118,131],k2:[92,132]}),S({h:[86,34],n:[89,52],p:[94,101],f1:[120,162],f2:[80,162],k1:[108,131],k2:[84,131]}),"",3],
+ hipRot:[F({p:[90,101]}),F({p:[110,101]}),"",2.4],
+ hipSwing:[S({k1:[120,126],f1:[138,150],w2:[134,86]}),S({k1:[86,128],f1:[66,150],w2:[134,86]}),"chairFront",2.4],
+ ankleStand:[S({k1:[112,126],f1:[122,150],w2:[134,86]}),S({k1:[112,126],f1:[134,146],w2:[134,86]}),"chairFront",1.6],
+ calfStretch:[m(wallS),m(wallS,{h:[122,38],n:[118,55],p:[100,103],k1:[120,130]}),"wall",5],
+ quadStretch:[S({w1:[134,70],e1:[118,70]}),S({w1:[134,70],e1:[118,70],k2:[98,132],f2:[74,106],e2:[84,80],w2:[76,104]}),"wall2",5],
+ balance:[S({e2:[118,68],w2:[134,72]}),S({e2:[118,68],w2:[134,72],k1:[118,118],f1:[108,144]}),"wall2",5],
+ feetTog:[F({k1:[97,131],f1:[96,162],k2:[103,131],f2:[104,162],e2:[124,68],w2:[142,76]}),F({k1:[97,131],f1:[96,162],k2:[103,131],f2:[104,162],e2:[124,68],w2:[142,76],h:[103,32]}),"chairSide",4],
+ smallSquat:[S(),drop(SIDE,8,{k1:[110,133],k2:[113,133],p:[92,108]}),"",3],
+ squat:[S(),S(halfSq),"",3.6],
+ athletic:[S(),S(halfSq),"",6],
+ stanceWide:[F(),F({f1:[74,162],f2:[126,162],k1:[82,130],k2:[118,130]}),"",5],
+ stepUp:[S({k1:[126,116],f1:[132,146]}),shift(S(),32,-16,{f1:[130,146],f2:[136,146]}),"step",3.6],
+ stepDown:[shift(S(),32,-16,{f1:[130,146],f2:[136,146]}),S({k1:[122,118],f1:[126,146]}),"step",4],
+ posture:[S({h:[110,38],n:[103,53]}),S(),"",5],
+ spine:[S({h:[96,32],n:[97,50],e1:[88,76],w1:[88,98]}),S({h:[108,36],n:[104,53],e1:[110,78],w1:[116,100]}),"",5],
+ getUp:[{h:[96,70],n:[94,87],p:[82,134],e1:[110,108],w1:[122,126],e2:[112,112],w2:[126,130],k1:[118,130],f1:[116,162],k2:[88,162],f2:[56,160]},S(halfSq),"mat",5],
+ breatheStand:[F(),F(outF),"breath",6],
+ breatheLie:[L({e1:[72,140],w1:[88,146]}),L({e1:[72,136],w1:[88,140]}),"breath",6],
+ breatheSit:[T(),T({h:[85,49],n:[85,67]}),"chairBreath",6],
+ relaxLie:[L({k1:[138,156],f1:[170,158],k2:[140,158],f2:[172,160]}),L({k1:[138,156],f1:[170,158],k2:[140,158],f2:[172,160]}),"matBreath",7],
+ lieArms:[L(),L({e1:[48,128],w1:[24,120],e2:[52,128],w2:[28,122]}),"mat",5],
+ lieArmsAlt:[L({e1:[48,128],w1:[24,120]}),L({e2:[52,128],w2:[28,122]}),"mat",4],
+ lieKnee:[L(),L({k1:[142,148],f1:[176,156]}),"mat",4],
+ lieAnkle:[L({k1:[138,156],f1:[170,150],k2:[140,158],f2:[172,152]}),L({k1:[138,156],f1:[180,160],k2:[140,158],f2:[182,162]}),"mat",2.4],
+ catCow:[{h:[44,92],n:[62,106],p:[130,108],mid:[96,90],e1:[62,134],w1:[62,162],e2:[68,134],w2:[68,162],k1:[130,162],f1:[164,162],k2:[136,162],f2:[170,162]},{h:[42,106],n:[62,108],p:[130,108],mid:[96,128],e1:[62,134],w1:[62,162],e2:[68,134],w2:[68,162],k1:[130,162],f1:[164,162],k2:[136,162],f2:[170,162]},"mat",5],
+ wallSlide:[S({h:[112,34],n:[112,52],p:[112,101],k1:[112,131],f1:[112,162],k2:[116,131],f2:[116,162],e1:[132,72],w1:[148,52],e2:[134,76],w2:[148,58]}),S({h:[112,34],n:[112,52],p:[112,101],k1:[112,131],f1:[112,162],k2:[116,131],f2:[116,162],e1:[134,40],w1:[148,14],e2:[136,44],w2:[148,20]}),"wall",5]
+};
+
+// Një animacion për secilin ushtrim, sipas radhës në listë
+const MAP={
+ daily:"march shoulders neck armsUp armsFwd calfRaise chairSit march sideLeg elbows wrists ankleStand calfStretch hamstring breatheStand seatKnee hands walk wrists shoulders seatLeg seatHeel chest relaxLie breatheSit",
+ scoliosis:"breatheLie relaxLie lieAnkle lieArms shoulders chest neck lieKnee calfStretch hands catCow breatheStand seatPosture calfRaise seatKnee wallSlide shoulders walk wrists seatLeg breatheLie lieArmsAlt posture relaxLie breatheLie",
+ hiking:"march highKnee calfRaise toeWalk heelWalk chairSit sideLeg smallSquat stepUp stepDown walk calfStretch quadStretch balance smallSteps seatKnee ankleStand walk feetTog spine walk hipSwing calfStretch bagWalk breatheSit",
+ skiing:"march chairSit calfRaise balance smallSquat sideLeg highKnee calfStretch ankleStand smallSquat athletic weightLR openClose sideWalk march balance quadStretch hipRot fastMarch chairSit stanceWide weightFB shoulders calfStretch breatheStand",
+ skating:"march athletic balance weightLR sideWalk smallSteps calfRaise highKnee chairSit balance openClose smallSteps smallSquat ankleStand lineWalk weightFB athletic smallSteps backSteps armsBal feetTog calfStretch quadStretch getUp breatheStand"
+};
+
+const NS="http://www.w3.org/2000/svg";
+const PROPS={
+ chair:'<path d="M62 124H100M66 124V166M98 124V166M64 124V76"/>',
+ chairFront:'<path d="M134 88V166M134 126H168M168 126V166"/>',
+ chairSide:'<path d="M146 76V166M146 120H174M174 120V166"/>',
+ wall:'<path d="M153 4V166"/>', wall2:'<path d="M137 4V166"/>',
+ step:'<rect x="116" y="150" width="60" height="16"/>',
+ mat:'<path d="M20 167H188" stroke-width="6"/>'
+};
+let figures=[];
+function makeFigure(key){
+  const [a,b,prop,dur]=MOVES[key];
+  const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox","0 0 200 176");
+  svg.setAttribute("class","figure");
+  let bg='<path d="M10 170H190" stroke="#c5d0c6" stroke-width="2"/>';
+  const names=prop.startsWith("chair")?(prop==="chairBreath"?"chair":prop):prop.replace(/[Bb]reath/,"");
+  bg+='<g fill="none" stroke="#b49b7c" stroke-width="4" stroke-linecap="round">'+(PROPS[names]||"")+'</g>';
+  if(/breath/i.test(prop)) bg+='<circle class="breath" cx="172" cy="34" r="8" fill="#a9cbd9"/><text class="btext" x="172" y="70" text-anchor="middle" font-size="11" fill="#668b72"></text>';
+  svg.innerHTML=bg+'<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"><path class="far" stroke="#9db5a4"/><path class="near" stroke="#3f6b50"/></g><circle class="head" r="13" fill="#e9a66d"/><g class="extra" fill="#8a6a4f"></g>';
+  const fig={svg,a,b,prop,dur};
+  draw(fig,0);
+  figures.push(fig);
+  return svg;
+}
+function draw(f,t){
+  const P={};
+  for(const j in f.a) P[j]=[0,1].map(i=>f.a[j][i]+(f.b[j][i]-f.a[j][i])*t);
+  const line=(...q)=>"M"+q.map(j=>P[j].join(" ")).join("L");
+  const spine=P.mid?"M"+P.n.join(" ")+"Q"+P.mid.join(" ")+" "+P.p.join(" "):line("n","p");
+  f.svg.querySelector(".far").setAttribute("d",line("n","e1","w1")+line("p","k1","f1"));
+  f.svg.querySelector(".near").setAttribute("d",spine+line("n","e2","w2")+line("p","k2","f2"));
+  const head=f.svg.querySelector(".head");
+  head.setAttribute("cx",P.h[0]);head.setAttribute("cy",P.h[1]);
+  let extra="";
+  if(f.prop==="hands") ["w1","w2"].forEach(j=>{
+    for(let i=-2;i<=2;i++) extra+='<line x1="'+P[j][0]+'" y1="'+P[j][1]+'" x2="'+(P[j][0]+i*(1+4*t))+'" y2="'+(P[j][1]-5-9*t)+'" stroke="#3f6b50" stroke-width="2.5"/>';
+  });
+  if(f.prop==="bag") extra='<rect x="'+(P.n[0]-22)+'" y="'+(P.n[1]+6)+'" width="18" height="32" rx="7"/>';
+  f.svg.querySelector(".extra").innerHTML=extra;
+  const c=f.svg.querySelector(".breath");
+  if(c){c.setAttribute("r",8+14*t);}
+}
+let playing=true, clock=0, last=0;
+function tick(now){
+  if(playing){
+    clock+=Math.min(now-last,100)/1000;
+    figures.forEach(f=>{
+      if(f.svg.parentNode.classList.contains("hidden")) return;
+      const phase=(clock/f.dur)%1;
+      draw(f,(1-Math.cos(phase*2*Math.PI))/2);
+      const txt=f.svg.querySelector(".btext");
+      if(txt) txt.textContent=phase<.5?"Merr frymë":"Nxirr frymën";
+    });
+  }
+  last=now;
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+let current = "daily";
+let openDemos = new Set();
+let records = JSON.parse(localStorage.getItem("mfj_records") || "{}");
+let favorites = JSON.parse(localStorage.getItem("mfj_favorites") || "[]");
+let notes = localStorage.getItem("mfj_notes") || "";
+let log = JSON.parse(localStorage.getItem("mfj_log") || "[]");
+const today = () => new Date().toLocaleDateString("en-GB");
+
+// Ushtrimet ditore fillojnë nga e para çdo ditë (historia ruhet)
+function checkNewDay() {
+  if (localStorage.getItem("mfj_day") === today()) return false;
+  Object.keys(records).filter(id => id.startsWith("daily_")).forEach(id => delete records[id]);
+  localStorage.setItem("mfj_day", today());
+  localStorage.setItem("mfj_records", JSON.stringify(records));
+  return true;
+}
+
+document.getElementById("notes").value = notes;
+
+function save() {
+  localStorage.setItem("mfj_records", JSON.stringify(records));
+  localStorage.setItem("mfj_favorites", JSON.stringify(favorites));
+  localStorage.setItem("mfj_log", JSON.stringify(log));
+  updateStats();
+}
+
+function welcome(title, text) {
+  document.getElementById("welcomeTitle").textContent = title;
+  document.getElementById("welcomeText").textContent = text;
+}
+
+function buildTabs() {
+  const nav = document.getElementById("tabs");
+  nav.innerHTML = "";
+  Object.entries(categories).forEach(([key,cat]) => {
+    const b = document.createElement("button");
+    b.className = "tab" + (current === key ? " active" : "");
+    b.textContent = cat.icon + " " + cat.name;
+    b.onclick = () => {
+      showCategory(key);
+      welcome("Le të vazhdojmë! " + cat.icon, "Zgjidh ushtrimet dhe shëno përparimin tënd.");
+    };
+    nav.appendChild(b);
+  });
+}
+
+function showCategory(key) {
+  current = key;
+  buildTabs();
+  document.getElementById("categoryTitle").textContent =
+    categories[key].icon + " " + categories[key].name;
+
+  const list = document.getElementById("exerciseList");
+  list.innerHTML = "";
+  figures = [];
+
+  categories[key].exercises.forEach((item,index) => {
+    const parts = item.split(" — ");
+    const name = parts[0];
+    const description = parts[1] || "";
+    const id = key + "_" + index;
+    const status = records[id] || "";
+    const isFav = favorites.includes(id);
+
+    const card = document.createElement("article");
+    card.className = "exercise";
+
+    const top = document.createElement("div");
+    top.className = "exercise-top";
+
+    const info = document.createElement("div");
+    const h = document.createElement("h3");
+    h.textContent = (index+1) + ". " + name;
+    const p = document.createElement("p");
+    p.textContent = description;
+    info.append(h,p);
+
+    const fav = document.createElement("button");
+    fav.className = "fav" + (isFav ? " on" : "");
+    fav.textContent = isFav ? "★" : "☆";
+    fav.title = "Shto te të preferuarat";
+    fav.onclick = () => toggleFav(id);
+
+    top.append(info,fav);
+
+    const actions = document.createElement("div");
+    actions.className = "exercise-actions";
+
+    const done = document.createElement("button");
+    done.className = "small-btn" + (status === "done" ? " done" : "");
+    done.textContent = "✓ E përfundova";
+    done.onclick = () => setStatus(id,"done");
+
+    const failed = document.createElement("button");
+    failed.className = "small-btn" + (status === "failed" ? " failed" : "");
+    failed.textContent = "Nuk munda";
+    failed.onclick = () => setStatus(id,"failed");
+
+    const reset = document.createElement("button");
+    reset.className = "small-btn";
+    reset.textContent = "Rivendos";
+    reset.onclick = () => setStatus(id,"");
+
+    const demo = document.createElement("div");
+    demo.className = "demo hidden";
+    const show = document.createElement("button");
+    show.className = "small-btn";
+    const setDemo = open => {
+      demo.classList.toggle("hidden", !open);
+      show.textContent = open ? "✕ Mbylle" : "▶ Si bëhet";
+      if (open && !demo.firstChild) demo.appendChild(makeFigure(MAP[key].split(" ")[index]));
+      if (open) openDemos.add(id); else openDemos.delete(id);
+    };
+    show.onclick = () => setDemo(demo.classList.contains("hidden"));
+
+    actions.append(show,done,failed,reset);
+
+    const statusText = document.createElement("div");
+    statusText.className = "status";
+    statusText.textContent =
+      status === "done" ? "✓ E përfunduar" :
+      status === "failed" ? "○ Nuk u përfundua" : "Pa u shënuar";
+
+    card.append(top,demo,actions,statusText);
+    list.appendChild(card);
+    setDemo(openDemos.has(id));
+  });
+
+}
+
+function setStatus(id,status) {
+  checkNewDay();
+  // Një shënim për ushtrim në ditë
+  log = log.filter(x => !(x.id === id && x.date === today()));
+  if (status) log.unshift({id, status, date: today()});
+  if(status) records[id] = status;
+  else delete records[id];
+  save();
+  showCategory(current);
+}
+
+function toggleFav(id) {
+  if(favorites.includes(id))
+    favorites = favorites.filter(x => x !== id);
+  else favorites.push(id);
+  save();
+  showCategory(current);
+}
+
+function updateStats() {
+  const values = Object.values(records);
+  const done = values.filter(x => x === "done").length;
+  const failed = values.filter(x => x === "failed").length;
+  const total = Object.values(categories).reduce((n,c)=>n+c.exercises.length,0);
+  const percent = Math.round(done / total * 100);
+
+  document.getElementById("totalDone").textContent = done;
+  document.getElementById("totalFailed").textContent = failed;
+  document.getElementById("totalFav").textContent = favorites.length;
+  document.getElementById("progressFill").style.width = percent + "%";
+  document.getElementById("progressText").textContent =
+    "Progresi i përgjithshëm: " + percent + "%";
+
+  const history = document.getElementById("history");
+  history.innerHTML = log.length
+    ? log.slice(0,100).map(({id,status,date}) => {
+        const [cat,index] = id.split("_");
+        const name = categories[cat]?.exercises[Number(index)]?.split(" — ")[0] || id;
+        return "<p>" + date + " · " + (status==="done" ? "✓ " : "○ ") +
+          categories[cat].name + " — " + name + "</p>";
+      }).join("")
+    : "Ende nuk ke shënuar ushtrime.";
+}
+
+function saveNotes() {
+  localStorage.setItem("mfj_notes",document.getElementById("notes").value);
+  document.getElementById("noteMessage").textContent = "U ruajt!";
+  setTimeout(() => document.getElementById("noteMessage").textContent = "", 2500);
+}
+
+checkNewDay();
+buildTabs();
+showCategory(current);
+updateStats();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && checkNewDay()) { showCategory(current); updateStats(); }
+});
+</script>
+</body>
+</html>
