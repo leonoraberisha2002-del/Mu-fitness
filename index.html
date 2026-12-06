@@ -5,7 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f6f2">
-<title>My Fitness Journey</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Daily Bloom</title>
 <style>
 :root {
   --bg:#f5f6f2;
@@ -184,6 +186,77 @@ textarea {
   margin-top:8px;
 }
 .hidden {display:none}
+.page select {font:inherit;font-size:16px;padding:9px;border:1px solid #e0e5df;border-radius:10px;width:100%;min-width:0;background:white}
+.days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0}
+.day {border:1px solid #e0e5df;background:white;color:var(--ink);border-radius:9px;padding:6px 0;font-size:11px;font-weight:700}
+.day small {display:block;font-weight:400;font-size:9px}
+.task {padding:8px 10px !important;margin-bottom:5px !important}
+.page .task input[type=checkbox] {width:22px;height:22px;padding:0;margin:0;flex:none}
+.page #taskDaily {width:18px}
+.task div {min-width:0}
+.task .small-btn {flex:none}
+.row.hidden {display:none}
+.today-line {display:block;width:100%;text-align:left;border:0;background:var(--light);color:var(--ink);border-radius:10px;padding:9px;margin-top:7px;font-size:12px}
+.ask {position:fixed;inset:0;background:#0007;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.ask > div {background:white;border-radius:15px;padding:16px;width:100%;max-width:300px;font-size:14px}
+.ask input {font:inherit;font-size:16px;width:100%;padding:9px;margin-top:10px}
+.day.active {background:var(--green);border-color:var(--green);color:white}
+.task {display:flex;align-items:center;gap:10px;background:white;border-radius:12px;padding:11px;margin-bottom:7px;font-size:13px}
+.task input {width:22px;height:22px;flex:none}
+.task div {flex:1}
+.task small {display:block;color:var(--muted)}
+.task.done b {text-decoration:line-through}
+.page {position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto;padding:14px 15px 40px;display:none}
+.page.open {display:block}
+.savings-open {overflow:hidden}
+.goal-head {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.goal h3 {margin:0;font-size:15px}
+.goal p {font-size:12px;color:var(--muted);margin:7px 0}
+.page input {font:inherit;font-size:16px;padding:9px;border:1px solid #e0e5df;border-radius:10px;width:100%;min-width:0}
+.row {display:flex;gap:7px;margin-top:8px;align-items:center}
+.row .primary {margin:0;white-space:nowrap}
+.entry {display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:7px 0;border-top:1px solid #eef1ed}
+.menu-btn {border:0;background:transparent;color:var(--ink);font-size:24px;padding:2px 10px 2px 0}
+.header-row .title {flex:1}
+.overlay {position:fixed;inset:0;background:#0006;z-index:20;opacity:0;visibility:hidden;transition:.25s}
+.drawer {position:fixed;top:0;bottom:0;left:0;width:78%;max-width:300px;background:var(--card);z-index:21;padding:16px;overflow-y:auto;transform:translateX(-100%);visibility:hidden;transition:.25s}
+body.menu-open {overflow:hidden}
+.menu-open .overlay {opacity:1;visibility:visible}
+.menu-open .drawer {transform:none;visibility:visible}
+.drawer button {display:block;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:12px 8px;font-size:15px;border-radius:10px}
+.drawer button:active {background:var(--light)}
+.drawer hr {border:0;border-top:1px solid #e0e5df;margin:8px 0}
+.panel, .section-title, .welcome {scroll-margin-top:130px}
+.sheet-bg {position:fixed;inset:0;background:#0007;z-index:40;display:flex;align-items:flex-end}
+.sheet {background:var(--bg);width:100%;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:14px 15px 20px}
+.sheet-top {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sheet-top h2 {font-size:17px;margin:0}
+.tag {display:inline-block;background:#e0e4fb;color:#4b4fc9;font-size:10px;font-weight:700;border-radius:8px;padding:4px 8px}
+.steps {counter-reset:n;padding:0;list-style:none;margin:8px 0 0}
+.steps li {counter-increment:n;display:flex;gap:10px;font-size:13px;line-height:1.5;margin-bottom:9px}
+.steps li::before {content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;background:var(--light);color:var(--green);font-weight:700;font-size:12px;display:grid;place-items:center}
+.timer {background:#17231d;color:white;border-radius:16px;padding:14px;margin-top:12px}
+.timer .time {font:700 38px ui-monospace,Menlo,monospace;color:#5fe0a2}
+.timer .chips {display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.timer .chips button {border:0;background:#2b3a32;color:white;border-radius:8px;padding:6px 10px;font-size:12px}
+.timer .chips button.on {background:#5fe0a2;color:#17231d;font-weight:700}
+.timer .row2 {display:flex;justify-content:space-between;align-items:center;gap:10px}
+.timer .go {border:0;background:#2fbf84;color:white;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px}
+.big-done {width:100%;border:0;background:#2e8f66;color:white;border-radius:14px;padding:14px;font-size:15px;font-weight:700;margin-top:12px}
+.tabs2 {display:flex;gap:6px;overflow-x:auto;margin:10px 0;scrollbar-width:none}
+.tabs2 button {border:0;background:#e9ece7;border-radius:18px;padding:8px 13px;font-size:12px;font-weight:650;white-space:nowrap;color:#536158}
+.tabs2 button.on {background:var(--green);color:white}
+.place h3 {margin:0 0 4px;font-size:15px}
+.place ul {margin:6px 0;padding-left:18px;font-size:12px;line-height:1.55;color:#44544a}
+.place .pill {display:inline-block;background:var(--light);border-radius:8px;padding:3px 8px;font-size:11px;margin:2px 4px 2px 0}
+.exercise p.warn, .warn {color:#7a5326 !important;background:#fff4e5;border-radius:12px;padding:10px;font-size:12px;line-height:1.5;margin:8px 0;color:#7a5326}
+.place a {color:#386344;font-size:11px}
+.calc input {margin-top:6px}
+.calc .out {font-size:14px;margin-top:10px;font-weight:700}
+.search {width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1px solid #e0e5df;border-radius:14px;background:white;margin-bottom:8px}
+.result {display:block;width:100%;text-align:left;border:0;background:white;border-radius:11px;padding:10px;margin-bottom:5px;font-size:13px;color:var(--ink)}
+.result small {display:block;color:var(--muted);font-size:11px}
+.flash {outline:3px solid var(--orange)}
 .demo {background:#f2f5f0;border-radius:12px;margin-top:10px;padding:6px;text-align:center}
 .demo.hidden {display:none}
 .figure {width:100%;max-width:260px;height:auto}
@@ -199,20 +272,85 @@ footer {
 
 <header>
   <div class="header-row">
-    <div>
-      <h1>My Fitness Journey</h1>
-      <div class="subtitle">Small steps. Stronger every day.</div>
+    <button class="menu-btn" aria-label="Hap menynë" onclick="openMenu()">☰</button>
+    <div class="title">
+      <h1>Daily Bloom</h1>
+      <div class="subtitle">Ushtrime · Agjenda · Kursime</div>
     </div>
     <div style="font-size:23px">🌿</div>
   </div>
   <nav class="tabs" id="tabs"></nav>
 </header>
 
+<section class="page" id="savingsPage">
+  <button class="small-btn" onclick="closeSavings()">‹ Kthehu</button>
+  <h1 style="margin:14px 0 4px">💰 Kursimet</h1>
+  <div id="goals"></div>
+  <div class="panel">
+    <h3 style="font-size:15px;margin:0">➕ Qëllim i ri</h3>
+    <div class="row"><input id="newName" placeholder="Emri"><input id="newTarget" inputmode="decimal" placeholder="Shuma €"></div>
+    <button class="primary" onclick="addGoal()">Shto qëllimin</button>
+  </div>
+</section>
+
+<section class="page" id="agendaPage">
+  <button class="small-btn" onclick="closeAgenda()">‹ Kthehu</button>
+  <h1 style="margin:14px 0 4px">📅 Agjenda ime</h1>
+  <div class="days" id="days"></div>
+  <p id="agendaInfo" style="font-size:13px"></p>
+  <div id="tasks"></div>
+  <div class="panel">
+    <h3 style="font-size:15px;margin:0">➕ Aktivitet i ri</h3>
+    <div class="row"><input id="taskTime" type="time" aria-label="Ora"><select id="taskCat" onchange="fillPicker()" aria-label="Kategoria"><option>Namaz</option><option>Kurani</option><option>Libër</option><option>Ushtrime</option><option>Tjetër</option></select></div>
+    <div class="row hidden" id="pickRow"><select id="taskPick" onchange="document.getElementById('taskName').value=this.value" aria-label="Zgjidh ushtrimin"></select></div>
+    <div class="row"><input id="taskName" placeholder="Aktiviteti"></div>
+    <label style="display:block;font-size:13px;margin-top:9px"><input type="checkbox" id="taskDaily" style="width:auto"> Përsërite çdo ditë</label>
+    <button class="primary" onclick="addTask()">Shto</button>
+  </div>
+</section>
+
+<section class="page" id="placesPage">
+  <button class="small-btn" onclick="closePlaces()">‹ Kthehu</button>
+  <h1 style="margin:14px 0 4px">🗺 Vendet</h1>
+  <div class="warn">Çmimet dhe oraret ndryshojnë, dhe burimet e ndryshme japin shuma të ndryshme. <b>Telefono ose kontrollo para se të nisesh.</b> Ku s'gjeta informacion të sigurt, e kam shënuar.</div>
+  <div class="tabs2" id="placeTabs"></div>
+  <div id="placeBody"></div>
+  <div class="panel calc">
+    <h3 style="font-size:15px;margin:0">🧮 Sa kushton rruga</h3>
+    <input id="cKm" inputmode="decimal" placeholder="Kilometra (një drejtim)">
+    <input id="cCons" inputmode="decimal" placeholder="Harxhimi i makinës, litra për 100 km">
+    <input id="cFuel" inputmode="decimal" placeholder="Çmimi i naftës/benzinës për litër (€)">
+    <input id="cPeople" inputmode="numeric" placeholder="Sa persona në makinë">
+    <input id="cExtra" inputmode="decimal" placeholder="Biletë + qira pajisjesh, për person (€)">
+    <button class="primary" onclick="calcTrip()">Llogarit</button>
+    <div class="out" id="cOut"></div>
+  </div>
+  <div class="panel">
+    <h3 style="font-size:15px;margin:0">➕ Shto vend të ri</h3>
+    <input id="pName" placeholder="Emri i vendit">
+    <input id="pInfo" placeholder="Distanca, çmimi, shënime" style="margin-top:7px">
+    <button class="primary" onclick="addPlace()">Shto në këtë kategori</button>
+  </div>
+</section>
+
+<div class="overlay" onclick="closeMenu()"></div>
+<aside class="drawer" id="drawer"></aside>
+
 <main>
+  <input class="search" id="searchBox" type="search" placeholder="🔍 Kërko ushtrim, vend, aktivitet..." oninput="runSearch(this.value)">
+  <div id="searchResults"></div>
   <section class="welcome">
     <h2 id="welcomeTitle">Mirë se erdhe! 💚</h2>
     <p id="welcomeText">Çdo ushtrim është një hap përpara.</p>
   </section>
+
+  <section class="panel" style="margin:0 0 14px">
+    <button class="primary" style="margin:0" onclick="enablePush()">🔔 Aktivizo njoftimet</button>
+    <button class="small-btn" style="margin-top:8px" onclick="checkPush()">🔍 Kontrollo pse nuk vijnë</button>
+    <p id="pushStatus" style="font-size:12px;color:var(--muted);margin:7px 0 0;white-space:pre-line"></p>
+  </section>
+
+  <section class="panel" id="todayBox" style="margin:0 0 14px"></section>
 
   <div class="stats">
     <div class="stat"><strong id="totalDone">0</strong><span>Të përfunduara</span></div>
@@ -227,6 +365,13 @@ footer {
 
   <h2 class="section-title" id="categoryTitle">Ushtrimet</h2>
   <div id="exerciseList"></div>
+  <section class="panel" id="addExercisePanel">
+    <h3 style="font-size:15px;margin:0 0 8px">➕ Shto ushtrim në këtë kategori</h3>
+    <input id="exName" placeholder="Emri i ushtrimit" style="width:100%;font-size:16px;padding:9px;margin-bottom:7px;border:1px solid #e0e5df;border-radius:10px">
+    <input id="exDesc" placeholder="Si bëhet (opsionale)" style="width:100%;font-size:16px;padding:9px;border:1px solid #e0e5df;border-radius:10px">
+    <button class="primary" onclick="addExercise()">Shto ushtrimin</button>
+    <button class="small-btn" onclick="restoreExercises()">Kthe të fshirat</button>
+  </section>
 
   <section class="panel">
     <h3 style="font-size:15px;margin:0 0 8px">📝 Shënimet e mia</h3>
@@ -241,7 +386,7 @@ footer {
   </section>
 </main>
 
-<footer>My Fitness Journey · Përparimi yt, ritmi yt 💚</footer>
+<footer>Daily Bloom · Përparimi yt, ritmi yt 💚</footer>
 
 <script>
 const categories = {
@@ -369,6 +514,37 @@ const categories = {
       "Frymëmarrje dhe relaksim — Përfundo qetë."
     ]
   },
+  swimming: {
+    name:"Not",
+    icon:"🏊",
+    exercises:[
+      "Ecje në vend — Ngrohje e lehtë për 3 minuta.",
+      "Rrotullime të shpatullave — Ngrohi shpatullat ngadalë.",
+      "Rrotullime të krahëve — Bëj rrathë të mëdhenj përpara dhe prapa.",
+      "Lëvizje të qafës — Ktheje kokën butësisht majtas dhe djathtas.",
+      "Shtrirje e gjoksit — Hapi krahët lehtë anash.",
+      "Pozicioni hidrodinamik — Shtriji krahët mbi kokë dhe mbaje trupin drejt.",
+      "Lëvizje alternative të krahëve — Imito notin kraul në këmbë.",
+      "Lëvizje bretkose me krahë — Hapi krahët anash dhe mblidhi para gjoksit.",
+      "Rrahje këmbësh shtrirë — Në dysheme, lëvizi këmbët lart-poshtë me kontroll.",
+      "Ngritje të krahëve shtrirë — Alterno krahët ngadalë.",
+      "Ulje të lehta — Forco këmbët për shtytje nga muri.",
+      "Ngritje të thembrave — Aktivizo pulpat.",
+      "Rrotullime të kyçeve të këmbëve — Përgatit shputat për rrahje.",
+      "Frymëmarrje ritmike — Merr frymë, pastaj nxirre ngadalë.",
+      "Ecje në ujë — Në pjesën e cekët të pishinës.",
+      "Flluska në ujë — Merr frymë mbi ujë dhe nxirre në ujë.",
+      "Qëndrim te buza e pishinës — Mbahu dhe rrih këmbët lehtë.",
+      "Pluskim në shpinë — Me dikë pranë, relakso trupin mbi ujë.",
+      "Rrëshqitje nga muri — Shtyhu lehtë me krahët përpara.",
+      "Rrahje këmbësh me dërrasë — Mbaje dërrasën me krahë të shtrirë.",
+      "Krahët e kraulit në ujë të cekët — Praktiko lëvizjen ngadalë.",
+      "Krahët e bretkosës në ujë të cekët — Hapi dhe mblidhi me kontroll.",
+      "Not i lehtë me pushime — Distanca të shkurtra, aty ku e zë tokën.",
+      "Shtrirje e krahëve — Shtriji krahët përpara dhe relaksoji.",
+      "Frymëmarrje dhe relaksim — Përfundo me frymëmarrje të qeta."
+]
+  },
   skating: {
     name:"Ice Skating",
     icon:"⛸️",
@@ -424,6 +600,8 @@ const knee1={k1:[132,102],f1:[128,132]}, knee2={k2:[134,102],f2:[130,132]};
 
 // [pozicioni A, pozicioni B, mjeti, kohëzgjatja në sekonda]
 const MOVES={
+ swimArms:[F({e1:[76,32],w1:[88,8]}),F({e2:[124,32],w2:[112,8]}),"",1.8],
+ flutter:[L({k1:[136,146],f1:[168,138],k2:[138,156],f2:[170,162]}),L({k1:[136,156],f1:[168,162],k2:[138,146],f2:[170,138]}),"mat",1],
  march:[S(knee1),S(knee2),"",1.4],
  highKnee:[S({k1:[132,96],f1:[130,128]}),S({k2:[134,96],f2:[132,128]}),"",1.6],
  fastMarch:[S(knee1),S(knee2),"",0.7],
@@ -488,6 +666,7 @@ const MOVES={
 
 // Një animacion për secilin ushtrim, sipas radhës në listë
 const MAP={
+ swimming:"march shoulders swimArms neck chest armsUp swimArms chest flutter lieArmsAlt smallSquat heelsUp ankleStand breatheStand walk breatheStand flutter relaxLie lieArms flutter swimArms chest flutter armsFwd breatheStand",
  daily:"march shoulders neck armsUp armsFwd calfRaise chairSit march sideLeg elbows wrists ankleStand calfStretch hamstring breatheStand seatKnee hands walk wrists shoulders seatLeg seatHeel chest relaxLie breatheSit",
  scoliosis:"breatheLie relaxLie lieAnkle lieArms shoulders chest neck lieKnee calfStretch hands catCow breatheStand seatPosture calfRaise seatKnee wallSlide shoulders walk wrists seatLeg breatheLie lieArmsAlt posture relaxLie breatheLie",
  hiking:"march highKnee calfRaise toeWalk heelWalk chairSit sideLeg smallSquat stepUp stepDown walk calfStretch quadStretch balance smallSteps seatKnee ankleStand walk feetTog spine walk hipSwing calfStretch bagWalk breatheSit",
@@ -557,6 +736,10 @@ requestAnimationFrame(tick);
 
 let current = "daily";
 let openDemos = new Set();
+// Ushtrimet e shtuara shkojnë në fund; të fshirat vetëm fshihen, që numrat të mos ndryshojnë
+let custom = JSON.parse(localStorage.getItem("mfj_custom") || "{}");
+let removed = JSON.parse(localStorage.getItem("mfj_removed") || "[]");
+Object.entries(custom).forEach(([key,list]) => categories[key]?.exercises.push(...list));
 let records = JSON.parse(localStorage.getItem("mfj_records") || "{}");
 let favorites = JSON.parse(localStorage.getItem("mfj_favorites") || "[]");
 let notes = localStorage.getItem("mfj_notes") || "";
@@ -579,6 +762,7 @@ function save() {
   localStorage.setItem("mfj_favorites", JSON.stringify(favorites));
   localStorage.setItem("mfj_log", JSON.stringify(log));
   updateStats();
+  if (document.getElementById("todayBox").children.length) showToday();
 }
 
 function welcome(title, text) {
@@ -602,11 +786,17 @@ function buildTabs() {
 }
 
 function showCategory(key) {
+  if (key === "fav") return showFavorites();
   current = key;
+  document.getElementById("addExercisePanel").classList.remove("hidden");
   buildTabs();
   document.getElementById("categoryTitle").textContent =
     categories[key].icon + " " + categories[key].name;
 
+  showCategoryCards(key);
+}
+
+function showCategoryCards(key) {
   const list = document.getElementById("exerciseList");
   list.innerHTML = "";
   figures = [];
@@ -616,6 +806,7 @@ function showCategory(key) {
     const name = parts[0];
     const description = parts[1] || "";
     const id = key + "_" + index;
+    if (removed.includes(id)) return;
     const status = records[id] || "";
     const isFav = favorites.includes(id);
 
@@ -659,18 +850,32 @@ function showCategory(key) {
     reset.onclick = () => setStatus(id,"");
 
     const demo = document.createElement("div");
+    let figure;
+    card.figure = () => figure;
     demo.className = "demo hidden";
     const show = document.createElement("button");
     show.className = "small-btn";
     const setDemo = open => {
       demo.classList.toggle("hidden", !open);
       show.textContent = open ? "✕ Mbylle" : "▶ Si bëhet";
-      if (open && !demo.firstChild) demo.appendChild(makeFigure(MAP[key].split(" ")[index]));
+      if (open && !demo.firstChild) {
+        demo.appendChild(makeFigure(MAP[key].split(" ")[index]));
+        figure = figures[figures.length - 1];
+      }
       if (open) openDemos.add(id); else openDemos.delete(id);
     };
     show.onclick = () => setDemo(demo.classList.contains("hidden"));
 
-    actions.append(show,done,failed,reset);
+    const del = document.createElement("button");
+    del.className = "small-btn";
+    del.textContent = "🗑 Fshi";
+    del.onclick = () => deleteExercise(id, name);
+    if (!MAP[key].split(" ")[index]) show.classList.add("hidden");
+    const open = document.createElement("button");
+    open.className = "small-btn";
+    open.textContent = "⏱ Hape";
+    open.onclick = () => openDetail(id, name, description, MAP[key].split(" ")[index]);
+    actions.append(open,show,done,failed,reset,del);
 
     const statusText = document.createElement("div");
     statusText.className = "status";
@@ -681,8 +886,101 @@ function showCategory(key) {
     card.append(top,demo,actions,statusText);
     list.appendChild(card);
     setDemo(openDemos.has(id));
+    card.dataset.id = id;
   });
 
+}
+
+/* ===== Faqja e detajeve me kronometër ===== */
+let plans = JSON.parse(localStorage.getItem("mfj_plan") || "{}");
+let beepCtx = null;
+function beep() {
+  try {
+    beepCtx = beepCtx || new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.25, 0.5].forEach(t => {
+      const o = beepCtx.createOscillator(), g = beepCtx.createGain();
+      o.frequency.value = 880; g.gain.value = 0.2;
+      o.connect(g); g.connect(beepCtx.destination);
+      o.start(beepCtx.currentTime + t); o.stop(beepCtx.currentTime + t + 0.15);
+    });
+  } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([200,100,200]); } catch (e) {}
+}
+function openDetail(id, name, description, moveKey) {
+  const plan = plans[id] || {sets:3, secs:30};
+  let left = plan.secs, setNo = 1, timerId = null, fig = null;
+  const stop = () => { clearInterval(timerId); timerId = null; };
+  const bg = el("div", {className:"sheet-bg", onclick:e => { if (e.target === bg) close(); }});
+  const close = () => { stop(); if (fig) figures = figures.filter(f => f !== fig); bg.remove(); };
+  const sheet = el("div", {className:"sheet"});
+  bg.append(sheet);
+
+  sheet.append(el("div", {className:"sheet-top"},
+    el("div", null, el("span", {className:"tag", textContent:"DEMONSTRIM OFFLINE"}), el("h2", {textContent:name, style:"margin-top:6px"})),
+    el("button", {className:"small-btn", textContent:"✕", ariaLabel:"Mbyll", onclick:close})));
+
+  if (moveKey && MOVES[moveKey]) {
+    const box = el("div", {className:"demo"});
+    box.append(makeFigure(moveKey));
+    fig = figures[figures.length - 1];
+    sheet.append(box);
+  }
+
+  // Hapat: përshkrimi ndahet sipas fjalive, pastaj këshilla të përgjithshme
+  const steps = description.split(/(?<=[.!?])\s+/).filter(Boolean)
+    .concat(["Merr frymë qetë dhe lëviz ngadalë, pa nxitim.", "Ndalo menjëherë nëse ndjen dhimbje."]);
+  sheet.append(el("p", {style:"font-size:11px;font-weight:700;color:var(--muted);margin:14px 0 0", textContent:"SI KRYHET HAP PAS HAPI"}));
+  const ol = el("ol", {className:"steps"});
+  steps.forEach(t => ol.append(el("li", {textContent:t})));
+  sheet.append(ol);
+
+  // Seri × sekonda
+  const label = el("span", {className:"tag"});
+  const timeEl = el("div", {className:"time"});
+  const goBtn = el("button", {className:"go", textContent:"▶ Fillo"});
+  const msg = el("p", {style:"font-size:12px;color:#9fd8bb;margin:8px 0 0"});
+  const fmt = n => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
+  const refresh = () => {
+    label.textContent = plan.sets + " seri × " + plan.secs + " sekonda";
+    timeEl.textContent = fmt(left);
+    chips.querySelectorAll("button[data-s]").forEach(b => b.classList.toggle("on", Number(b.dataset.s) === plan.secs));
+    goBtn.textContent = timerId ? "❚❚ Pusho" : "▶ Fillo";
+  };
+  const savePlan = () => { plans[id] = plan; localStorage.setItem("mfj_plan", JSON.stringify(plans)); };
+  const setSecs = n => { stop(); plan.secs = n; left = n; msg.textContent = ""; savePlan(); refresh(); };
+  const chips = el("div", {className:"chips"});
+  [30,45,60].forEach(n => chips.append(el("button", {textContent:n + "s", onclick:() => setSecs(n)}, )));
+  chips.querySelectorAll("button").forEach((b,i) => b.dataset.s = [30,45,60][i]);
+  chips.append(el("button", {textContent:"Tjetër", onclick:() => ask("Sa sekonda?", v => { const n = Math.round(Number(v)); if (n >= 5 && n <= 600) setSecs(n); }, plan.secs)}));
+  chips.append(el("button", {textContent:"Seri −", onclick:() => { plan.sets = Math.max(1, plan.sets - 1); savePlan(); refresh(); }}));
+  chips.append(el("button", {textContent:"Seri +", onclick:() => { plan.sets = Math.min(20, plan.sets + 1); savePlan(); refresh(); }}));
+
+  goBtn.onclick = () => {
+    if (timerId) { stop(); refresh(); return; }
+    if (left <= 0) left = plan.secs;
+    msg.textContent = "Seria " + setNo + " nga " + plan.sets;
+    timerId = setInterval(() => {
+      left--;
+      if (left <= 0) {
+        stop(); left = 0; beep();
+        if (setNo >= plan.sets) { msg.textContent = "🎉 Mbaruan të gjitha seritë!"; setNo = 1; }
+        else { msg.textContent = "✓ Seria " + setNo + " mbaroi. Pusho dhe shtyp Fillo për tjetrën."; setNo++; }
+        left = plan.secs;
+      }
+      refresh();
+    }, 1000);
+    refresh();
+  };
+  const resetBtn = el("button", {className:"small-btn", textContent:"↺", ariaLabel:"Rivendos", onclick:() => { stop(); left = plan.secs; setNo = 1; msg.textContent = ""; refresh(); }});
+
+  sheet.append(el("div", {className:"timer"},
+    el("div", {className:"row2"}, el("span", {style:"font-size:11px;letter-spacing:1px;color:#9fb5a8", textContent:"KRONOMETËR USHTRIMI"}), label),
+    el("div", {className:"row2"}, timeEl, el("span", null, goBtn, " ", resetBtn)),
+    chips, msg));
+
+  sheet.append(el("button", {className:"big-done", textContent:"✓ Shëno si të përfunduar", onclick:() => { close(); setStatus(id, "done"); }}));
+  document.body.append(bg);
+  refresh();
 }
 
 function setStatus(id,status) {
@@ -708,8 +1006,8 @@ function updateStats() {
   const values = Object.values(records);
   const done = values.filter(x => x === "done").length;
   const failed = values.filter(x => x === "failed").length;
-  const total = Object.values(categories).reduce((n,c)=>n+c.exercises.length,0);
-  const percent = Math.round(done / total * 100);
+  const total = Object.values(categories).reduce((n,c)=>n+c.exercises.length,0) - removed.length;
+  const percent = total ? Math.round(done / total * 100) : 0;
 
   document.getElementById("totalDone").textContent = done;
   document.getElementById("totalFailed").textContent = failed;
@@ -735,13 +1033,463 @@ function saveNotes() {
   setTimeout(() => document.getElementById("noteMessage").textContent = "", 2500);
 }
 
+/* ===== Kursimet (shumat ruhen në cent) ===== */
+let goals = JSON.parse(localStorage.getItem("mfj_savings") || "null") ||
+  ["📱 iPhone 18 Pro Max","🥾 Hiking","🎿 Skijim","🏊 Not"].map((name,i) => ({id:"g"+i, name, target:0, entries:[]}));
+const openGoals = new Set();
+function saveGoals() { localStorage.setItem("mfj_savings", JSON.stringify(goals)); renderGoals(); showToday(); }
+const euro = c => (c/100).toLocaleString("de-DE",{maximumFractionDigits:2}) + " €";
+function cents(text) {
+  const n = Math.round(Number(String(text).trim().replace("€","").replace(",",".")) * 100);
+  return n > 0 && isFinite(n) ? n : 0;
+}
+function el(tag, props, ...kids) {
+  const e = Object.assign(document.createElement(tag), props || {});
+  e.append(...kids);
+  return e;
+}
+function renderGoals() {
+  const box = document.getElementById("goals");
+  box.innerHTML = "";
+  goals.forEach(g => {
+    const saved = g.entries.reduce((n,x) => n + x.amount, 0);
+    const open = openGoals.has(g.id);
+    const arrow = el("button", {className:"small-btn", textContent: open ? "︿" : "﹀", ariaLabel:"Shfaq kursimet", onclick:() => {
+      open ? openGoals.delete(g.id) : openGoals.add(g.id); renderGoals(); }});
+    const card = el("article", {className:"exercise goal"},
+      el("div", {className:"goal-head"}, el("h3", {textContent:g.name}), el("span", null,
+        el("button", {className:"small-btn", textContent:"🗑", ariaLabel:"Fshi qëllimin", onclick:() => {
+          ask("Ta fshij " + g.name + " me gjithë kursimet?", () => { goals = goals.filter(y => y !== g); saveGoals(); }); }}), " ", arrow)));
+    card.append(el("p", {textContent: !g.target ? "Kursyer: " + euro(saved) + " · Vendose shumën që duhet arritur."
+      : "Kursyer: " + euro(saved) + " nga " + euro(g.target) + " · " +
+        (saved >= g.target ? "🎉 E arrite!" : "Edhe " + euro(g.target - saved))}));
+    const fill = el("div", {className:"progress-fill"});
+    fill.style.width = (g.target ? Math.min(100, saved / g.target * 100) : 0) + "%";
+    card.append(el("div", {className:"progress-bg"}, fill));
+    const inputRow = (placeholder, label, action) => {
+      const input = el("input", {inputMode:"decimal", placeholder});
+      card.append(el("div", {className:"row"}, input, el("button", {className:"primary", textContent:label, onclick:() => {
+        const c = cents(input.value);
+        if (!c) return ask("Shkruaj një shumë, p.sh. 20", () => {});
+        action(c); saveGoals(); }})));
+    };
+    if (g.target) inputRow("p.sh. 20 €", "Shto kursim", c => g.entries.unshift({amount:c, date:today()}));
+    else inputRow("Shuma që duhet arritur €", "Ruaj", c => g.target = c);
+    if (open) {
+      if (!g.entries.length) card.append(el("p", {textContent:"Ende nuk ke shtuar kursime."}));
+      g.entries.forEach((x,i) => card.append(el("div", {className:"entry"},
+        el("span", {textContent: x.date + " · " + euro(x.amount)}),
+        el("span", null, el("button", {className:"small-btn", textContent:"Ndrysho", onclick:() =>
+          ask("Shuma e saktë në €:", v => { if (cents(v)) { x.amount = cents(v); saveGoals(); } }, x.amount / 100)}), " ",
+        el("button", {className:"small-btn", textContent:"Hiqe", onclick:() => {
+          ask("Ta heq " + euro(x.amount) + "?", () => { g.entries.splice(i,1); saveGoals(); }); }})))));
+      card.append(el("div", {className:"row"},
+        el("button", {className:"small-btn", textContent:"Ndrysho shumën", onclick:() => {
+          ask("Shuma e re në €:", v => { if (cents(v)) { g.target = cents(v); saveGoals(); } }, g.target / 100); }})));
+    }
+    box.append(card);
+  });
+}
+function addGoal() {
+  const name = document.getElementById("newName"), target = document.getElementById("newTarget");
+  if (!name.value.trim() || !cents(target.value)) return ask("Shkruaj emrin dhe shumën.", () => {});
+  goals.push({id:"g"+Date.now(), name:name.value.trim(), target:cents(target.value), entries:[]});
+  name.value = target.value = "";
+  saveGoals();
+}
+// Faqe e veçantë; butoni "prapa" i telefonit e mbyll
+function openSavings() {
+  closeMenu(); renderGoals();
+  document.getElementById("savingsPage").classList.add("open");
+  document.body.classList.add("savings-open");
+  if (location.hash !== "#kursimet") location.hash = "kursimet";
+}
+function hideSavings() {
+  document.getElementById("savingsPage").classList.remove("open");
+  document.body.classList.remove("savings-open");
+}
+function closeSavings() { hideSavings(); try { window.history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+window.addEventListener("hashchange", () => {
+  hideSavings(); hideAgenda(); hidePlaces();
+  if (location.hash === "#vendet") openPlaces();
+  if (location.hash === "#kursimet") openSavings();
+  if (location.hash === "#agjenda") openAgenda();
+});
+
+function deleteExercise(id, name) {
+  ask("Ta fshij ushtrimin: " + name + "?", () => {
+  removed.push(id);
+  delete records[id];
+  favorites = favorites.filter(x => x !== id);
+  localStorage.setItem("mfj_removed", JSON.stringify(removed));
+  save();
+  showCategory(current);
+  });
+}
+function addExercise() {
+  const name = document.getElementById("exName"), desc = document.getElementById("exDesc");
+  if (!name.value.trim()) return ask("Shkruaj emrin e ushtrimit.", () => {});
+  const item = name.value.trim().replaceAll(" — ", " - ").replace(/[<>]/g, "") + " — " + desc.value.trim();
+  (custom[current] = custom[current] || []).push(item);
+  categories[current].exercises.push(item);
+  localStorage.setItem("mfj_custom", JSON.stringify(custom));
+  name.value = desc.value = "";
+  save();
+  showCategory(current);
+}
+function restoreExercises() {
+  removed = removed.filter(id => !id.startsWith(current + "_"));
+  localStorage.setItem("mfj_removed", JSON.stringify(removed));
+  save();
+  showCategory(current);
+}
+
+/* ===== Agjenda ===== */
+const DAY_NAMES = ["E Hënë","E Martë","E Mërkurë","E Enjte","E Premte","E Shtunë","E Diel"];
+let agenda = JSON.parse(localStorage.getItem("mfj_agenda") || "null") || {
+  tasks: ["Namaz|Sabahu","Namaz|Dreka","Namaz|Ikindia","Namaz|Akshami","Namaz|Jacia","Kurani|Lexim i Kuranit","Libër|Lexim libri","Ushtrime|Ushtrime ditore"]
+    .map((x,i) => ({id:"t"+i, cat:x.split("|")[0], name:x.split("|")[1], time:"", date:""})),
+  done: {}
+};
+const dateKey = d => d.toLocaleDateString("en-GB");
+let selectedDay = new Date();
+function saveAgenda() { localStorage.setItem("mfj_agenda", JSON.stringify(agenda)); renderAgenda(); showToday(); }
+function renderAgenda() {
+  const monday = new Date();
+  monday.setHours(12,0,0,0);
+  monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
+  const days = document.getElementById("days");
+  days.innerHTML = "";
+  DAY_NAMES.forEach((name,i) => {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    days.append(el("button", {className:"day" + (dateKey(d) === dateKey(selectedDay) ? " active" : ""), onclick:() => { selectedDay = d; renderAgenda(); }},
+      name.replace("E ","").slice(0,3), el("small", {textContent:dateKey(d).slice(0,5)})));
+  });
+  const key = dateKey(selectedDay);
+  const done = agenda.done[key] || [];
+  const list = agenda.tasks.filter(t => !t.date || t.date === key).sort((a,b) => (a.time || "99").localeCompare(b.time || "99"));
+  document.getElementById("agendaInfo").textContent = key + " · Aktivitete: " + list.length +
+    " · Të përfunduara: " + list.filter(t => done.includes(t.id)).length;
+  const box = document.getElementById("tasks");
+  box.innerHTML = "";
+  list.forEach(t => {
+    const checked = done.includes(t.id);
+    const check = el("input", {type:"checkbox", checked, ariaLabel:"E përfunduar", onchange:() => {
+      agenda.done[key] = checked ? done.filter(x => x !== t.id) : [...done, t.id]; saveAgenda(); }});
+    const row = el("div", {className:"task" + (checked ? " done" : "")}, check,
+      el("div", null, el("b", {textContent:t.name}), el("small", {textContent:t.cat + (t.date ? "" : " · çdo ditë")})));
+    if (t.cat === "Ushtrime") row.append(el("button", {className:"small-btn", textContent:"▶ Hap", onclick:() => {
+      const found = Object.keys(categories).find(k => t.name === categories[k].name || categories[k].exercises.some(x => x.split(" — ")[0] === t.name));
+      closeAgenda(); showCategory(found || "daily"); goTo("#categoryTitle"); }}));
+    const clockInput = el("input", {type:"time", value:t.time, ariaLabel:"Ora", onchange:e => { t.time = e.target.value; saveAgenda(); }});
+    clockInput.style.cssText = "width:92px;height:30px;font-size:13px";
+    row.append(clockInput);
+    row.append(el("button", {className:"small-btn", textContent:"🗑", ariaLabel:"Fshi", onclick:() => {
+      ask("Ta fshij " + t.name + (t.date ? "?" : " nga të gjitha ditët?"), () => { agenda.tasks = agenda.tasks.filter(x => x !== t); saveAgenda(); }); }}));
+    box.append(row);
+  });
+  if (!list.length) box.textContent = "Nuk ka aktivitete për këtë ditë.";
+}
+function fillPicker() {
+  const isExercise = document.getElementById("taskCat").value === "Ushtrime";
+  document.getElementById("pickRow").classList.toggle("hidden", !isExercise);
+  const pick = document.getElementById("taskPick");
+  pick.innerHTML = "";
+  pick.append(new Option("Zgjidh ushtrimin…", ""));
+  Object.entries(categories).forEach(([k,c]) => {
+    const group = el("optgroup", {label:c.name});
+    group.append(new Option("Të gjitha: " + c.name, c.name));
+    c.exercises.forEach((x,i) => { if (!removed.includes(k+"_"+i)) group.append(new Option(x.split(" — ")[0])); });
+    pick.append(group);
+  });
+}
+function addTask() {
+  const name = document.getElementById("taskName"), time = document.getElementById("taskTime");
+  if (!name.value.trim()) return ask("Shkruaj aktivitetin.", () => {});
+  agenda.tasks.push({id:"t"+Date.now(), name:name.value.trim(), time:time.value, cat:document.getElementById("taskCat").value,
+    date:document.getElementById("taskDaily").checked ? "" : dateKey(selectedDay)});
+  name.value = time.value = "";
+  saveAgenda();
+}
+function openAgenda() {
+  closeMenu(); hideSavings(); hidePlaces(); selectedDay = new Date(); renderAgenda(); fillPicker();
+  document.getElementById("agendaPage").classList.add("open");
+  document.body.classList.add("savings-open");
+  if (location.hash !== "#agjenda") location.hash = "agjenda";
+}
+function hideAgenda() {
+  document.getElementById("agendaPage").classList.remove("open");
+  document.body.classList.remove("savings-open");
+}
+function closeAgenda() { hideAgenda(); try { window.history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+
+function ask(text, onOk, value) {
+  const input = value === undefined ? null : el("input", {value, inputMode:"decimal"});
+  const box = el("div", {className:"ask"});
+  const body = el("div", null, el("p", {textContent:text}));
+  if (input) body.append(input);
+  body.append(el("button", {className:"primary", textContent:"Po", onclick:() => { box.remove(); onOk(input ? input.value : true); }}), " ",
+    el("button", {className:"small-btn", textContent:"Anulo", onclick:() => box.remove()}));
+  box.append(body);
+  document.body.append(box);
+}
+
+/* ===== Vendet (të dhënat nga burime publike; kontrollo para nisjes) ===== */
+const PLACES = {
+ hiking: {label:"🥾 Hiking", intro:"Hiking do të thotë ecje në natyrë, nga shtigje të lehta rreth qytetit deri te majat e Sharrit. Fillo me shtigje të shkurtra dhe rrit gradualisht.",
+  gear:["Këpucë ecjeje me shputë që nuk rrëshqet","Të paktën 2 litra ujë (në disa shtigje s'ka burime)","Xhaketë kundër erës dhe shtresa rrobash","Ushqim i lehtë dhe energji (fruta të thata, bar)","Çantë e vogël, kapelë, krem dielli","Kuti ndihme e parë, telefon i mbushur, hartë ose GPS"],
+  safety:"Nuk janë të gjitha shtigjet të shënuara: mbaj hartë ose GPS dhe mos shko vetëm në male. Bjeshkët mbulohen me dëborë nga nëntori deri në prill; sezoni më i mirë është prill–dhjetor.",
+  places:[
+   {name:"Prizren: Kalaja dhe Qyteti i Vjetër",km:0,lines:["Shtigje qytetare 3–5 km, rreth 1–1,5 orë, ngritje rreth 90 m","Shumë e lehtë, e përshtatshme për fillestare","Pagesa: falas"],src:["Komoot","https://www.komoot.com/guide/3608857/easy-hikes-in-kosovo"]},
+   {name:"Maja Oshlak (2212 m)",km:0,lines:["Nisje nga rrethi i Prizrenit, rreth 5 orë vajtje-ardhje","Vështirësia: mesatare, pjesërisht e pjerrët","Me udhërrëfyes: nga rreth 60 € për person (sipas një platforme turistike)","Merr 2 litra ujë: nuk ka burime që nga fillimi"],src:["TourHQ","https://www.tourhq.com/tours/108308/hiking-oshlak-peak"]},
+   {name:"Maja Bistra (2651 m)",km:0,lines:["Tur me udhërrëfyes rreth 8 orë","Çmimi i listuar: nga 300 € (kjo duket e lartë; krahasoje me grupet lokale)","Vështirësi e lartë, vetëm me përvojë ose me guidë"],src:["FreeTour","https://freetour.com/prizren/prizren-hiking-adventure"]},
+   {name:"Kobilica (2528 m), Sharr",km:0,lines:["Pikë e lartë në kufi me Maqedoninë e Veriut, afër Brezovicës","Shtigjet në zonën e Brezovicës renditen si të vështira (një shteg i listuar është 34 km)","Vetëm me grup ose guidë dhe moti të qëndrueshëm"],src:["Kosovo 2.0","https://archive.kosovotwopointzero.com/en/kosovos-hiking-boom/"]},
+   {name:"Ujëvara e Drinit të Bardhë – Shpella e Radacit",km:0,lines:["Shtegu rreth 2 km, 36 minuta, ngritje rreth 60 m","E lehtë, e mirë për familje"],src:["Komoot","https://www.komoot.com/guide/3608857/easy-hikes-in-kosovo"]},
+   {name:"Rugova, Gjeravica, Hajla (Pejë)",km:0,lines:["Hajla: mesatare, rreth 10 km. Gjeravica: mesatare, rreth 20 km. Drenaj: e lehtë, 3,7 km","Rrugët drejt disa shtigjeve kërkojnë veturë terreni"],src:["Wikipedia","https://en.wikipedia.org/wiki/Hiking_in_Kosovo"]}
+  ],
+  groups:{title:"👥 Grupet dhe shoqatat",note:"Dy të parët janë nga lista jote në Instagram; të tjerët i gjeta në burime publike. Nuk i verifikova oraret apo çmimet: shiko postimet e fundit dhe pyet për çmimin para se të regjistrohesh.",
+   items:["Instagram: @hikingkosovo (Kosovo Hiking Club) dhe @peakhikersclub (Peak Hikers Club): shiko postimet për datat, vendet dhe çmimet e udhëtimeve","HikingNjeri / Kosovo Hiking Trips (Prishtinë, aktiv që nga 2004)","The Hikers (Prishtinë)","OSE – Outdoor Sports Experts (kryesisht udhëtime jashtë Kosovës)","Gjeravica (Pejë, themeluar 1928)","Sharri (Ferizaj), Guri i zi (Dragash), Dardania (Gjilan), Blinaja (Lipjan)","Lidhja Bjeshkatare–Skitare e Kosovës (shoqata kombëtare)","Burimi thotë se Prizreni ka më shumë shoqata hiking-u, por nuk i emërton: kërko «hiking Prizren» në Facebook"]}},
+ ski: {label:"🎿 Skijim", intro:"Skijimi është rrëshqitje në dëborë me skia. Është më e sigurt dhe më e lehtë nëse mëson te një instruktor, sidomos ditën e parë.",
+  gear:["Skia, çizme dhe shkopinj (mund t'i marrësh me qira)","Helmetë (shumë e rekomanduar)","Syza ose maskë dhe doreza të ngrohta","Rroba të ngrohta e kundër ujit, çorape termike","Krem dielli dhe buzëkrem (dielli në dëborë është i fortë)","Para për biletë, qira dhe ushqim"],
+  safety:"Rruga drejt Brezovicës mund të jetë e akullt: nevojiten goma dimri ose zinxhirë. Mbaj një pjesë të ditës për pushim dhe mos skijo e lodhur.",
+  places:[
+   {name:"Brezovica (Shtërpcë)",km:50,lines:["Rreth 50 km nga Prizreni, 45–60 minuta me veturë","Lartësia 1718–2202 m, 6,2 km shtigje, 3 teleferikë","Sezoni: nga fundi i dhjetorit deri në fund të marsit (një burim thotë deri në prill)","Bileta ditore: 15–25 € (dy burime japin shuma të ndryshme)","Qira pajisjesh: rreth 8–12 € në ditë, por pajisjet janë të kufizuara dhe të vjetra","Shtigjet janë kryesisht mesatare; ditët e javës janë të qeta, e mirë për të mësuar"],src:["Skiresort.com","https://www.skiresort.com/en/ski-resort/brezovica/"],src2:["Balkan Guide","https://www.balkanguide.net/destinations/kosovo/brezovica"]},
+   {name:"Prevallë",km:20,lines:["Rreth 20 km nga Prizreni, në Sharr, rreth 1800 m","Sipas një artikulli është e përshtatshme për fillestarë dhe ka shtigje për ecje në dëborë","Çmimet e biletës dhe qirasë: nuk i gjeta, pyet në vend","Fundjavave ka trafik të madh: nevojiten goma dimri ose zinxhirë"],src:["Shqiptarja","https://shqiptarja.com/lajm/speciale-fundjave-ne-prevalle-destinacioni-dimeror-per-turistet-shqiptare"]}
+  ],
+  groups:{title:"🎓 Ku mësohet",note:"Nuk gjeta burim të sigurt për shkollë skijimi me çmime në Brezovicë apo Prevallë. Pyet te qendra kur të hapet sezoni, ose te kompanitë që ofrojnë instruktorë, dhe kërko mësim të parë në ditë pune.",items:["Pyet qendrën e skijimit nëse ka instruktorë dhe sa kushton një orë mësimi","Ditën e parë mëso të ngadalësosh, të ndalosh dhe të biesh pa u lënduar","Shko të hënën–të enjten kur është më pak njerëz"]}},
+ swim: {label:"🏊 Not", intro:"Noti është ushtrim i butë për gjithë trupin dhe i mirë për shpinën. Mëso të notosh me instruktor ose me dikë pranë.",
+  gear:["Rroba noti, kapelë (shpesh e detyrueshme në pishina të mbyllura)","Syza noti dhe peshqir","Pantofla për pishinë dhe sapun","Shishe uji"],
+  safety:"Mos noto vetëm dhe mos zbrit në ujë të thellë pa e ditur notin. Pyet gjithmonë për roje shpëtimi.",
+  places:[
+   {name:"Pishina Olimpike e Prizrenit",km:0,lines:["Gjeta vetëm një lajm për investim prej 2,5 milionë eurosh për pishinën olimpike të Prizrenit","Nuk e gjeta nëse është e hapur, as çmimin e biletës: telefono komunën ose kërko «Pishina Prizren» në Google Maps"],src:["Telegrafi","https://telegrafi.com/en/dy-milione-e-gjysme-euro-per-pishinen-olimpike-te-prizrenit/"]},
+   {name:"Hotele me pishinë në Prizren",km:0,lines:["Disa hotele kanë pishinë; shpesh e lejojnë hyrjen kundrejt pagese","Pyet çmimin dhe orarin drejtpërdrejt"],src:["Booking","https://www.booking.com/pool/city/xk/prizren.html"]},
+   {name:"Pishina e Gërmisë (Prishtinë)",km:0,lines:["Çmimet janë rritur kohët e fundit sipas lajmeve: kontrollo çmimin aktual"],src:["Telegrafi","https://telegrafi.com/ngritja-e-cmimeve-ne-pishinen-e-germise-cfare-thone-qytetaret/"]}
+  ],groups:{title:"ℹ️ Kujdes",note:"Informacionin për notin në Prizren nuk e gjeta të plotë. Shtoje vetë vendin që ke gjetur me butonin «Shto vend të ri» poshtë.",items:[]}},
+ shop: {label:"🛒 Ku të blesh", intro:"Vende ku gjen pajisje sportive. Stoku dhe çmimet ndryshojnë: telefono ose shiko dyqanin para se të shkosh.",
+  gear:["Hiking: këpucë ecjeje, çantë shpine, xhaketë kundër erës, shishe uji","Skijim: rroba termike, doreza, syza, helmetë (skia mund të merren me qira)","Not: rroba noti, kapelë, syza noti, pantofla","Patinazh: helmetë, doreza, çorape të trasha"],
+  safety:"Këpucët provoji në dyqan, më mirë nga mbrëmja kur këmbët janë pak më të fryra, dhe mos blej para se të ecësh me to disa hapa.",
+  places:[
+   {name:"Decathlon, Prishtina Mall (Prishtinë)",km:0,lines:["Dyqani i parë i Decathlon në Kosovë, në Prishtina Mall","Adresën e saktë dhe orarin nuk i gjeta: shiko orarin e qendrës tregtare","Pajisje për hiking, not, skijim dhe sport të përgjithshëm"],src:["Telegrafi","https://telegrafi.com/zyrtare-decathlon-njofton-hapjen-e-madhe-me-2-prill/"]},
+   {name:"Bibaj Sport (Prishtinë)",km:0,lines:["Dyqan sportiv i listuar nga Rossignol (markë skish)","Adresa: Rr. Bahri Fazliu, rruga B, Prishtinë","Pyet për skia, çizme dhe veshje dimri"],src:["Rossignol","https://storefinder.rossignol.com/en/bibaj-sport-prishtina-156849"]},
+   {name:"Nike, Pristina Mall / Albi Mall (Prishtinë)",km:0,lines:["Dyqan partner Nike: veshje dhe atlete sportive","Jo për pajisje malore apo skijimi"],src:["Nike","https://www.nike.com/retail/s/pristina"]}
+  ],groups:{title:"ℹ️ Kujdes",note:"Nuk gjeta dyqane të sigurta për mal e skijim në Prizren. Nëse njeh ndonjë, shtoje me «Shto vend të ri» poshtë.",items:[]}},
+ skate: {label:"⛸️ Patinazh", intro:"Patinazhi në akull kërkon ekuilibër. Fillo pranë anës së pistës dhe mëso të bjerësh e të ngrihesh pa rrezik.",
+  gear:["Çorape të trasha dhe doreza","Pantallona që lejojnë lëvizjen","Helmetë, sidomos për fillestarë","Pattina me qira (zakonisht ka në pistë)"],
+  safety:"Mbaji duart të lira për ekuilibër dhe mos mbaj duart në xhepa. Nëse bie, përpiqu të biesh anash, jo mbrapa.",
+  places:[
+   {name:"Patinazh në Prizren",km:0,lines:["Nuk gjeta asnjë burim të sigurt për pistë patinazhi në Prizren","Pistat shpesh janë sezonale (dhjetor–shkurt) dhe vendosen në sheshe: pyet komunën ose shiko faqet e saj para festave të fundvitit"],src:["Komuna e Prizrenit","https://prizren.rks-gov.net"]}
+  ],groups:{title:"ℹ️ Kujdes",note:"Kur të gjesh një pistë, shtoje me «Shto vend të ri» që të ruhet këtu.",items:[]}}
+};
+let customPlaces = JSON.parse(localStorage.getItem("mfj_places") || "{}");
+let placeTab = "hiking";
+function renderPlaces() {
+  const tabs = document.getElementById("placeTabs");
+  tabs.innerHTML = "";
+  Object.entries(PLACES).forEach(([k,v]) => tabs.append(el("button", {className:k === placeTab ? "on" : "", textContent:v.label, onclick:() => { placeTab = k; renderPlaces(); }})));
+  const d = PLACES[placeTab], body = document.getElementById("placeBody");
+  body.innerHTML = "";
+  const card = (...kids) => body.append(el("article", {className:"exercise place"}, ...kids));
+  card(el("p", {style:"font-size:13px;color:var(--ink);margin:0", textContent:d.intro}));
+  card(el("h3", {textContent:"🎒 Çfarë të marrësh me vete"}), el("ul", null, ...d.gear.map(t => el("li", {textContent:t}))), el("p", {className:"warn", textContent:"⚠️ " + d.safety}));
+  d.places.forEach(pl => {
+    const c = el("article", {className:"exercise place"}, el("h3", {textContent:pl.name}), el("ul", null, ...pl.lines.map(t => el("li", {textContent:t}))));
+    if (pl.km) {
+      c.append(el("span", {className:"pill", textContent:"📍 ~" + pl.km + " km nga Prizreni"}));
+      c.append(el("button", {className:"small-btn", textContent:"Llogarit rrugën", onclick:() => { document.getElementById("cKm").value = pl.km; document.getElementById("cOut").scrollIntoView({behavior:"smooth"}); }}));
+    }
+    [pl.src, pl.src2].filter(Boolean).forEach(([t,u]) => c.append(" ", el("a", {href:u, target:"_blank", rel:"noopener", textContent:"Burimi: " + t})));
+    body.append(c);
+  });
+  (customPlaces[placeTab] || []).forEach((pl,i) => body.append(el("article", {className:"exercise place"}, el("h3", {textContent:pl.name + " (i imi)"}), el("p", {textContent:pl.info}),
+    el("button", {className:"small-btn", textContent:"🗑 Fshi", onclick:() => ask("Ta fshij " + pl.name + "?", () => { customPlaces[placeTab].splice(i,1); localStorage.setItem("mfj_places", JSON.stringify(customPlaces)); renderPlaces(); })}))));
+  const g = d.groups;
+  const gc = el("article", {className:"exercise place"}, el("h3", {textContent:g.title}), el("p", {className:"warn", textContent:g.note}));
+  if (g.items.length) gc.append(el("ul", null, ...g.items.map(t => el("li", {textContent:t}))));
+  body.append(gc);
+}
+function addPlace() {
+  const n = document.getElementById("pName"), i = document.getElementById("pInfo");
+  if (!n.value.trim()) return ask("Shkruaj emrin e vendit.", () => {});
+  (customPlaces[placeTab] = customPlaces[placeTab] || []).push({name:n.value.trim(), info:i.value.trim()});
+  localStorage.setItem("mfj_places", JSON.stringify(customPlaces));
+  n.value = i.value = "";
+  renderPlaces();
+}
+function calcTrip() {
+  const v = id => Number(String(document.getElementById(id).value).replace(",", ".")) || 0;
+  const km = v("cKm"), cons = v("cCons"), fuel = v("cFuel"), people = Math.max(1, Math.round(v("cPeople")) || 1), extra = v("cExtra");
+  if (!km || !cons || !fuel) return document.getElementById("cOut").textContent = "Shkruaj kilometrat, harxhimin dhe çmimin e karburantit.";
+  const road = km * 2 * cons / 100 * fuel;
+  const each = road / people + extra;
+  document.getElementById("cOut").textContent = "Rruga (vajtje-ardhje): " + road.toFixed(2) + " € · Për person: " + each.toFixed(2) + " €";
+}
+function openPlaces() {
+  closeMenu(); hideSavings(); hideAgenda(); renderPlaces();
+  document.getElementById("placesPage").classList.add("open");
+  document.body.classList.add("savings-open");
+  if (location.hash !== "#vendet") location.hash = "vendet";
+}
+function hidePlaces() { document.getElementById("placesPage").classList.remove("open"); document.body.classList.remove("savings-open"); }
+function closePlaces() { hidePlaces(); try { window.history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+
+/* ===== Kujtesa brenda programit (kur e hap) ===== */
+function showToday() {
+  const box = document.getElementById("todayBox");
+  const key = today();
+  const done = agenda.done[key] || [];
+  box.innerHTML = "";
+  box.append(el("b", {textContent:"🔔 Për sot"}));
+  const line = (text, action) => box.append(el("button", {className:"today-line", textContent:text + " ›", onclick:action}));
+  const left = agenda.tasks.filter(t => (!t.date || t.date === key) && !done.includes(t.id));
+  if (left.length) line("🗓 Të kanë mbetur: " + left.map(t => t.name + (t.time ? " (" + t.time + ")" : "")).join(", "), openAgenda);
+  if (!log.some(x => x.date === key && x.status === "done")) line("🌿 Ende s'ke bërë asnjë ushtrim sot", () => { showCategory("daily"); goTo("#categoryTitle"); });
+  // Kursimi: kujtohet nëse në 7 ditët e fundit nuk është shtuar asgjë
+  const time = d => { const [a,b,c] = d.split("/"); return new Date(c, b - 1, a).getTime(); };
+  const open = goals.filter(g => g.target && g.entries.reduce((n,x) => n + x.amount, 0) < g.target);
+  if (open.length && !goals.some(g => g.entries.some(x => time(key) - time(x.date) < 6.5 * 864e5)))
+    line("💰 Këtë javë ende s'ke kursyer", openSavings);
+  if (box.children.length === 1) box.append(el("p", {textContent:"Gjithçka në rregull, bravo! 🌸"}));
+}
+
+/* ===== Kërkimi ===== */
+const norm = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ë/g, "e").replace(/ç/g, "c");
+function runSearch(q) {
+  const box = document.getElementById("searchResults");
+  box.innerHTML = "";
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  if (!words.length) return;
+  const match = text => { const t = norm(text); return words.every(w => t.includes(w)); };
+  const hits = [];
+  Object.entries(categories).forEach(([key,c]) => c.exercises.forEach((x,i) => {
+    const id = key + "_" + i;
+    if (!removed.includes(id) && match(x + " " + c.name)) hits.push(["🏋️ " + x.split(" — ")[0], c.name, () => {
+      showCategory(key);
+      const card = [...document.querySelectorAll("#exerciseList .exercise")].find(e => e.dataset.id === id);
+      if (card) { card.scrollIntoView({behavior:"smooth", block:"center"}); card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 2500); }
+    }]);
+  }));
+  Object.entries(PLACES).forEach(([k,d]) => d.places.forEach(pl => {
+    if (match(pl.name + " " + pl.lines.join(" "))) hits.push(["🗺 " + pl.name, d.label, () => { placeTab = k; openPlaces(); }]);
+  }));
+  (customPlaces ? Object.entries(customPlaces) : []).forEach(([k,list]) => list.forEach(pl => {
+    if (match(pl.name + " " + pl.info)) hits.push(["🗺 " + pl.name, "Vendi im", () => { placeTab = k; openPlaces(); }]);
+  }));
+  agenda.tasks.forEach(t => { if (match(t.name + " " + t.cat)) hits.push(["🗓 " + t.name, "Agjenda", openAgenda]); });
+  goals.forEach(g => { if (match(g.name)) hits.push(["💰 " + g.name, "Kursimet", () => { openGoals.add(g.id); openSavings(); }]); });
+  if (!hits.length) return box.append(el("p", {style:"font-size:12px;color:var(--muted)", textContent:"Nuk u gjet asgjë."}));
+  hits.slice(0, 15).forEach(([title, where, go]) => box.append(el("button", {className:"result", onclick:() => {
+    document.getElementById("searchBox").value = ""; box.innerHTML = ""; go(); }}, title, el("small", {textContent:where}))));
+}
+
+function openMenu() { document.body.classList.add("menu-open"); }
+function closeMenu() { document.body.classList.remove("menu-open"); }
+function goTo(selector) {
+  closeMenu();
+  setTimeout(() => document.querySelector(selector).scrollIntoView({behavior:"smooth"}), 50);
+}
+function buildMenu() {
+  const drawer = document.getElementById("drawer");
+  const add = (text, action) => {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.onclick = action;
+    drawer.appendChild(b);
+  };
+  const line = () => drawer.appendChild(document.createElement("hr"));
+  add("✕ Mbylle", closeMenu);
+  line();
+  add("🏠 Ballina", () => { closeMenu(); window.scrollTo({top:0,behavior:"smooth"}); });
+  Object.entries(categories).forEach(([key,cat]) =>
+    add(cat.icon + " " + cat.name, () => { showCategory(key); goTo("#categoryTitle"); }));
+  line();
+  add("★ Të preferuarat", () => { closeMenu(); showFavorites(); goTo("#categoryTitle"); });
+  add("🗺 Vendet", openPlaces);
+  add("🗓 Agjenda", openAgenda);
+  add("💰 Kursimet", openSavings);
+  add("📝 Shënimet e mia", () => goTo("#notes"));
+  add("📅 Historia ime", () => goTo("#history"));
+}
+// Mbledh ushtrimet e preferuara nga të gjitha kategoritë
+function showFavorites() {
+  current = "fav";
+  buildTabs();
+  document.getElementById("categoryTitle").textContent = "★ Të preferuarat";
+  const list = document.getElementById("exerciseList");
+  document.getElementById("addExercisePanel").classList.add("hidden");
+  const cards = [];
+  Object.keys(categories).forEach(key => {
+    showCategoryCards(key);
+    [...list.children].forEach(card => {
+      if (favorites.includes(card.dataset.id)) cards.push(card);
+    });
+  });
+  list.replaceChildren(...cards);
+  figures = cards.map(c => c.figure && c.figure()).filter(Boolean);
+  if (!cards.length) list.textContent = "Ende nuk ke ushtrime të preferuara. Prek ☆ te një ushtrim.";
+}
+
 checkNewDay();
+buildMenu();
 buildTabs();
 showCategory(current);
 updateStats();
+if (location.hash === "#kursimet") openSavings();
+if (location.hash === "#agjenda") openAgenda();
+if (location.hash === "#vendet") openPlaces();
+showToday();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) showToday(); });
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && checkNewDay()) { showCategory(current); updateStats(); }
 });
+</script>
+<script>
+/* ===== Njoftimet (OneSignal) — punojnë vetëm te faqja në GitHub, me internet ===== */
+const onSite = location.hostname === "leonoraberisha2002-del.github.io";
+let push = null;
+const pushText = text => document.getElementById("pushStatus").textContent = text;
+if (onSite) {
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "350d95a4-db04-4a11-ba58-ce68a13b8f47",
+      safari_web_id: "web.onesignal.auto.19aac151-6a52-4f31-b603-0bf7908b06b4",
+      serviceWorkerPath: "Mu-fitness/OneSignalSDKWorker.js",
+      serviceWorkerParam: { scope: "/Mu-fitness/" }
+    });
+    push = OneSignal;
+    if (OneSignal.User.PushSubscription.optedIn) pushText("✓ Njoftimet janë aktive.");
+  });
+  const sdk = document.createElement("script");
+  sdk.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
+  sdk.defer = true;
+  document.head.appendChild(sdk);
+}
+async function checkPush() {
+  const lines = [];
+  lines.push(onSite ? "✓ Je te faqja e GitHub" : "✗ Nuk je te linku i GitHub (hape nga linku, jo nga skedari)");
+  const apple = /iPhone|iPad/.test(navigator.userAgent);
+  if (apple) lines.push(navigator.standalone ? "✓ Hapur nga ikona në Home Screen" : "✗ Nuk është hapur nga ikona në Home Screen (Safari nuk mjafton)");
+  lines.push("typeof Notification" in window ? "" : "");
+  lines.push("Notification" in window ? "Leja në telefon: " + Notification.permission : "✗ Ky shfletues nuk mbështet njoftime");
+  lines.push(push ? "✓ OneSignal u ngarkua" : "✗ OneSignal nuk u ngarkua (provo me internet)");
+  if (push) {
+    try { lines.push(push.User.PushSubscription.optedIn ? "✓ Je i regjistruar për njoftime" : "✗ Nuk je regjistruar: shtyp «Aktivizo njoftimet»"); } catch (e) {}
+  }
+  lines.push("Kujdes: njoftimet nuk dërgohen vetë. Duhet të krijosh mesazh te OneSignal → Messages.");
+  pushText(lines.filter(Boolean).join("\n"));
+}
+async function enablePush() {
+  if (!onSite) return pushText("Hape programin nga linku në GitHub.");
+  const apple = /iPhone|iPad/.test(navigator.userAgent);
+  if (apple && !navigator.standalone) return pushText("Në Safari shtyp Share → Add to Home Screen, pastaj hape nga ikona.");
+  if (!push) return pushText("Po ngarkohet. Kontrollo internetin dhe provo përsëri.");
+  await push.Notifications.requestPermission();
+  if (push.Notifications.permission) {
+    await push.User.PushSubscription.optIn();
+    pushText("✓ Njoftimet janë aktive.");
+  } else pushText("Njoftimet nuk u lejuan.");
+}
 </script>
 </body>
 </html>
